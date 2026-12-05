@@ -1,0 +1,10 @@
+__pycache__/
+ep1/dist/
+ep1/test/*.png
+ep1/test/*.jpg
+trailer/cap/
+trailer/*.mp4
+trailer/*.f32
+trailer/sfx_in/
+music.mp3
+.env
