@@ -149,17 +149,18 @@ function tapDialog(p){const d=dlg;if(d.n<d.text.length){d.t=99;return}
   if(d.opts){const X=p.key?-1:p.x*SC,Y=p.key?-1:p.y*SC;let i=(d.rects||[]).findIndex(r=>X>=r[0]&&X<=r[0]+r[2]&&Y>=r[1]-4&&Y<=r[1]+r[3]+4);if(p.key)i=d.auto??0;if(i<0)return;dlg=null;Snd.play('page',.6,1.3);d.res(i);return}
   if(d.t<.35)return; dlg=null;d.res()}
 /* ---------- gesture teacher: a ghost fingertip beside the thing ---------- */
-function setHint(type,x,y,text){hint={type,x,y,text,f:G.frame}}
+function setHint(type,x,y,text){if(hint&&hint.f>=G.frame-3&&hint.text===text&&hint.type===type){hint.x=x;hint.y=y;hint.f=G.frame}else hint={type,x,y,text,f:G.frame,t0:G.t}}
 function drawHint(){
   if(!hint||hint.f<G.frame-1||dlg)return; const h=hint,t=G.t%1.5/1.5; let X=clamp(sx(h.x),70,W*SC-70),Y=clamp(sy(h.y),70,470),dx=0,dy=0,press=0;
   const u=ease(Math.min(1,t/.7));
   if(h.type==='right')dx=u*64-32; if(h.type==='left')dx=32-u*64; if(h.type==='up')dy=34-u*68; if(h.type==='down')dy=u*68-34; if(h.type==='tap'){press=t%.5<.2?1:0} if(h.type==='hold')press=1;
   if(h.type==='rub')dx=Math.sin(G.t*11)*30; if(h.type==='circle'){dx=Math.cos(G.t*4)*28;dy=Math.sin(G.t*4)*28} if(h.type==='drag'){press=t<.25?1:0;dx=t<.25?-30:ease((t-.25)/.6)*70-30} if(h.type==='move'){dx=Math.sin(G.t*2.4)*40;dy=Math.cos(G.t*3.1)*24}
-  cx.save();cx.globalAlpha=h.type==='tap'||h.type==='hold'?.95:Math.min(1,3*(1-Math.max(0,t-.75)*4))*.95;
+  const age=G.t-(h.t0||0),life=clamp(Math.min(age/.5,(9-age)/1.5),0,1);if(life<=0)return;
+  cx.save();cx.globalAlpha=life*.8*(h.type==='tap'||h.type==='hold'?1:Math.min(1,3*(1-Math.max(0,t-.75)*4)));
   if(h.type!=='tap'&&h.type!=='hold'){cx.strokeStyle='rgba(255,248,220,.35)';cx.lineWidth=14;cx.lineCap='round';cx.beginPath();cx.moveTo(X+dx*.2,Y+dy*.2);cx.lineTo(X+dx,Y+dy);cx.stroke()}
   X+=dx;Y+=dy; if(press||h.type==='hold'){cx.strokeStyle='#fff6d8';cx.lineWidth=3;cx.beginPath();cx.arc(X,Y,20+(h.type==='hold'?(G.t*30)%16:6),0,7);cx.stroke()}
-  cx.translate(X,Y);cx.rotate(-.5);cx.fillStyle='#fff4dc';cx.strokeStyle='#2c1c2e';cx.lineWidth=3;rr(-8,-6,16,40,8);cx.stroke();cx.fill();rr(-13,24,28,24,10);cx.stroke();cx.fill();cx.restore();
-  if(h.text){cx.save();cx.font=FONT(18);const w=cx.measureText(h.text).width;const bx=clamp(sx(h.x)-w/2,16,W*SC-w-16),by=Math.min(505,clamp(sy(h.y),70,470)+62);cx.fillStyle='rgba(30,20,38,.78)';rr(bx-12,by-6,w+24,32,10);cx.fill();cx.fillStyle='#fff4dc';cx.textBaseline='top';cx.fillText(h.text,bx,by);cx.restore()}
+  cx.translate(X,Y);cx.rotate(-.5);cx.scale(.5,.5);cx.fillStyle='#fff4dc';cx.strokeStyle='#2c1c2e';cx.lineWidth=3;rr(-8,-6,16,40,8);cx.stroke();cx.fill();rr(-13,24,28,24,10);cx.stroke();cx.fill();cx.restore();
+  if(h.text){cx.save();cx.globalAlpha=life*.75;cx.font=FONT(15);const w=cx.measureText(h.text).width;const bx=clamp(sx(h.x)-w/2,16,W*SC-w-16),by=Math.min(505,clamp(sy(h.y),70,470)+40);cx.fillStyle='rgba(30,20,38,.7)';rr(bx-12,by-6,w+24,32,10);cx.fill();cx.fillStyle='#fff4dc';cx.textBaseline='top';cx.fillText(h.text,bx,by);cx.restore()}
 }
 /* ---------- particles ---------- */
 function dust(x,y,n=6,c='#d8c49c'){for(let i=0;i<n;i++)parts.push({x:x+rnd(-8,8),y:y-rnd(0,3),vx:rnd(-22,22),vy:rnd(-24,-4),g:50,life:rnd(.25,.6),c,r:rnd(1,2.4)})}

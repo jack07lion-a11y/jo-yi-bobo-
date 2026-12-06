@@ -29,10 +29,10 @@ H['land']=[pz(((1.0,1.9),(.3,1.7)),((.9,.5),(.6,.5)),.4,13),pz(((.6,1.2),(.1,1.1
 def climb(i):
     s=math.sin(i/8*TAU); return pz(((1.1+.35*s,1.9+.3*s),(.35-.35*s,.7-.4*s)),((2.75+.25*s,.25),(2.55-.35*s,.45)),.12,2)
 H['climb']=[climb(i) for i in range(8)]
-def push(i,lean,arms):
-    u=i/8*TAU; return pz(((.45*math.sin(u),.35+max(0,math.cos(u))*.7),(-.45*math.sin(u),.35+max(0,-math.cos(u))*.7)),arms,lean,5)
-H['push']=[push(i,.42,((1.45,.25),(1.3,.35))) for i in range(8)]
-H['pull']=[push(i,-.3,((1.2,.15),(1.05,.2))) for i in range(8)]
+def push(i,lean,arms,hip=5):
+    u=i/8*TAU; return pz(((.55*math.sin(u),.45+max(0,math.cos(u))*.7),(-.55*math.sin(u),.45+max(0,-math.cos(u))*.7)),arms,lean,hip)
+H['push']=[push(i,.75,((.95,.05),(.8,.1)),16) for i in range(8)]   # low and leaning: the hands meet a log or board
+H['pull']=[push(i,-.12,((1.0,.1),(.85,.15)),9) for i in range(8)]
 H['carry']=[push(i,.06,((.7,1.2),(.55,1.3))) for i in range(8)]
 H['crouch']=[pz(((1.35+.3*math.sin(i/8*TAU),2.2),(.5-.3*math.sin(i/8*TAU),1.9)),((.9,.9),(.5,1.0)),.85,17) for i in range(8)]
 H['slide']=[pz(((1.45,.15),(1.15,.55)),((2.3,.3),(-1.0,.4)),-.42,21).rotate(-18,center=(62,114),resample=Image.NEAREST)]
