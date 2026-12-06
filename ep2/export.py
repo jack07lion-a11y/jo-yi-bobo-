@@ -22,6 +22,10 @@ def atlas(name,anims,ax=None,ay=None):
 import alive as A
 TAU=2*math.pi
 atlas('bobo',{'idle':[A.bobo('stand',i*.25) for i in range(16)],'walk':[A.bobo('walk',i*.1,i/16*TAU) for i in range(16)],'kneel':[A.bobo('kneel',i*.25) for i in range(8)],'talk':[A.bobo('stand',i*.25,talk=True) for i in range(8)]},ax=52,ay=113)
+def folk(kind,c1,c2,k=1.6,**kw): return [A.folk(kind,-1,c1,c2,1,blink=(i==6),**kw).resize((int(34*k),int(44*k)),Image.NEAREST) for i in range(8)]
+atlas('gardener',{'idle':folk('man','5c8a58','e8d8a0')},ax=26,ay=68)
+atlas('miller',{'idle':folk('man','8c6a4c','e8dcc0')},ax=26,ay=68)
+atlas('mother',{'idle':folk('woman','c8506a','e8a83c'),'sad':folk('woman','6a5478','c8506a',sad=True)},ax=26,ay=68)
 atlas('hoopoe',{'sit':[C.hoopoe(i,'sit') for i in range(24)],'fly':[C.hoopoe(i,'fly') for i in range(6)],'trap':[C.hoopoe(i,'trap') for i in range(8)]})
 atlas('hedgehog',{'walk':[C.hedgehog(i,'walk') for i in range(8)],'curl':[C.hedgehog(0,'curl')]})
 atlas('owl',{'sit':[C.owl(i,'sit') for i in range(24)]})

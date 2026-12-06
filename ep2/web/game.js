@@ -225,7 +225,8 @@ function drawBack(){
     if(Z.biome==='storm')veil(Math.max(0,dy+th*.1),'14,18,36',.3);
     if(Z.biome==='night'&&n!=='forest2')veil(Math.max(0,dy+th*.12),'16,22,70',.34)}
   if(Z.biome==='deep'){const wy=sy(Z.water[0][2]);if(wy>0){const g3=cx.createLinearGradient(0,wy-260,0,wy);g3.addColorStop(0,'#5c86c4');g3.addColorStop(1,'#f4d4bc');cx.fillStyle=g3;cx.fillRect(0,0,W*SC,wy);for(const n of ['m1','m2']){const im=IMG[n],tw=im.width*SC;let off=Cam.x*(n==='m1'?.05:.12)*SC,i=Math.floor(off/tw);for(let x=i*tw-off;x<W*SC;x+=tw){cx.drawImage(im,0,0,im.width,190,x,wy-380,tw+1,380)}}}}
-  if(Z.biome==='marsh')veil(110,'190,204,196',.24)
+  if(Z.biome==='marsh')veil(110,'190,204,196',.24);
+  {const k={rain:.42,rainforest:.5,ravine:.42,cliffrain:.42,dusk:.1}[Z.biome];if(k){cx.fillStyle=`rgba(28,38,58,${k*(.6+.4*Math.max(Wx.rain,Wx.target.rain))})`;cx.fillRect(0,0,W*SC,540)}}
 }
 function drawWater(){for(const w of Z.water){if(Z.name==='lake'){cx.fillStyle='rgba(30,130,170,.20)';cx.fillRect(sx(w[0]),sy(w[2]),(w[1]-w[0])*Cam.z*SC,600);for(let x=w[0];x<w[1];x+=9)box(x,w[2]+Math.sin(x/17+G.t*2)*2,8,2,'#d8f8ff');continue}
     const x0=Math.max(w[0],Cam.x-10),x1=Math.min(w[1],Cam.x+W/Cam.z+10);if(x1<=x0)continue;const col=Z.biome==='marsh'?'rgba(54,86,70,.84)':Z.biome==='night'?'rgba(20,54,96,.66)':'rgba(34,136,170,.74)';
@@ -239,7 +240,7 @@ function drawBanks(){if(Z.name!=='camp')return;const poly=(pts,c)=>{cx.fillStyle
     for(let k=0;k<11;k++){const u=-3+k*2.2,y=229+Math.max(0,u-8)*.45;line(e+d*u,y+1,e+d*(u+(k%3-1)*2.5),y-4-k*5%8,1.2,['#4c6c58','#2c4c4c','#5c8464'][k%3])}}}
 const STORMY=['rain','rainforest','ravine','cliffrain','dusk'];
 Object.assign(SKY,{meadow:['#5c8cd0','#b8d4ec','#ffe4bc'],room:['#2c2030','#3c2c3c','#4c3848'],dusk:['#30346c','#b4688c','#ffb06c'],rain:['#363e50','#58667a','#8896a2'],rainforest:['#141c2a','#24383e','#44585a'],ravine:['#2c364a','#4c5c72','#788a98'],cliffrain:['#242c3c','#44505e','#78889a'],desert:['#6cacdc','#e8dcb4','#ffdc9c'],ruin:['#5c5470','#a4887e','#ecb48c'],frozen:['#908a74','#bcb498','#dcd2b0'],golden:['#486a58','#c4b672','#ffe8a0']});
-Object.assign(LAY,{meadow:[['m1',.05],['m2',.11],['f1',.22],['forest',.45]],room:[],dusk:[['m1',.05],['m2',.11],['f1',.22],['forest',.45]],rain:[['m1',.05],['m2',.11],['f1',.22],['forest',.45]],rainforest:[['forest',.2],['forest2',.5]],ravine:[['cwall2',.2],['cwall1',.45]],cliffrain:[['cwall2',.16],['cwall1',.4]],desert:[['dunes1',.08],['dunes2',.22],['dunes3',.45]],ruin:[['ruin2',.12],['ruin1',.32]],frozen:[['m1',.05],['vfar2',.14],['vfar1',.36]],golden:[['m2',.08],['f1',.2],['forest',.4],['gmist',.7]]});
+Object.assign(LAY,{meadow:[['m1',.05],['m2',.11],['f1',.22],['forest',.45]],room:[],dusk:[['m1',.05],['m2',.11],['f1',.22],['forest',.45]],rain:[['m1',.05],['m2',.11],['f1',.22],['forest',.45]],rainforest:[['forest',.2],['forest2',.5]],ravine:[['spires',.22],['spires2',.45]],cliffrain:[['spires',.2],['spires2',.42]],desert:[['dunes1',.08],['dunes2',.22],['dunes3',.45]],ruin:[['ruin2',.12],['ruin1',.32]],frozen:[['m1',.05],['vfar2',.14],['vfar1',.36]],golden:[['m2',.08],['f1',.2],['forest',.4],['gmist',.7]]});
 /* drifting storm clouds: soft grey masses, thicker the heavier it rains */
 function stormClouds(){const d=.35+Wx.rain*.5;for(let i=0;i<9;i++){const x=(((i*340-G.t*(6+i%4*3)*(.6+Wx.wind)-Cam.x*.04*SC)%(W*SC+700))+W*SC+700)%(W*SC+700)-300,y=30+(i*53)%150,r=170+(i*29)%110;const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(40,48,66,${d})`);g.addColorStop(.6,`rgba(60,70,90,${d*.5})`);g.addColorStop(1,'rgba(60,70,90,0)');cx.fillStyle=g;cx.fillRect(x-r,y-r*.6,r*2,r*1.2)}}
 function drawTint(){if(Z.tint){cx.fillStyle=Z.tint;cx.fillRect(0,0,W*SC,540)}if(Z.gray){cx.save();cx.globalCompositeOperation='saturation';cx.fillStyle=`rgba(128,128,128,${Z.gray})`;cx.fillRect(0,0,W*SC,540);cx.restore()}
@@ -282,7 +283,7 @@ function camera(dt){
   Cam.z+=(Cam.zt-Cam.z)*Math.min(1,dt*(Cam.zt<Cam.z?1.7:1.2));
   const vw=W/Cam.z,vh=H/Cam.z; let f=Cam.focus; let tx=f?f.x-vw/2:P.x-vw*(P.face>0?.38:.62); const zw=Z.w;
   tx=clamp(tx,0,Math.max(0,zw-vw)); Cam.sx=Cam.sx===undefined?tx:Cam.sx+(tx-Cam.sx)*Math.min(1,dt*2.6); Cam.x=clamp(Cam.sx,0,Math.max(0,zw-vw));
-  if(Z.biome==='deep'){const ty=clamp((f?f.y:P.y-34)-vh*.52,-80,480-vh);Cam.sy=Cam.sy===undefined?ty:Cam.sy+(ty-Cam.sy)*Math.min(1,dt*3);Cam.y=clamp(Cam.sy,-80,480-vh)}else Cam.y=H-vh;
+  if(Z.vcam){const ty=clamp((f?f.y:P.y)-vh*.7,-200,H-vh);Cam.sy=Cam.sy===undefined?ty:Cam.sy+(ty-Cam.sy)*Math.min(1,dt*3);Cam.y=clamp(Cam.sy,-200,H-vh)}else if(Z.biome==='deep'){const ty=clamp((f?f.y:P.y-34)-vh*.52,-80,480-vh);Cam.sy=Cam.sy===undefined?ty:Cam.sy+(ty-Cam.sy)*Math.min(1,dt*3);Cam.y=clamp(Cam.sy,-80,480-vh)}else Cam.y=H-vh;
   if(Cam.shake>0){Cam.shake-=dt;Cam.x+=Math.sin(G.t*70)*Cam.shake*5}
 }
 /* ---------- zone changes ---------- */
