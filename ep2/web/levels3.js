@@ -27,7 +27,7 @@ LEVELS.field={init(z){
     if(lean){if(P.x>1900&&said<1){said=1;cut(async()=>{await say(speak(P.x-30,100),'Ёвар… ин замин… ҳамаи некие, ки кардем, дар ӯ мемонад.','v_old');await say(me,'Гап назанед, бобоҷон. Нафас гиред.')})}
       if(P.x>2180&&said<2){said=2;cut(async()=>{await say(speak(P.x-30,100),'Дарвоза… наздик шуд. Ту хуб бачае…','v_old')})}
       if(lean&&free())hintPad('right','Бобо ба ту такя кардааст. Оҳиста рав');
-      if(P.x>2300&&!z.leaving){lean=false;z.leaving=true;cut(async()=>{await wait(.4);await say(speak(P.x-30,100),'Маро… ба хонаи дарун…','v_old');nextZone()})}}};
+      if(P.x>2300&&!z.going){lean=false;z.going=true;cut(async()=>{await wait(.4);await say(speak(P.x-30,100),'Маро… ба хонаи дарун…','v_old');nextZone()})}}};
   z.onCat=()=>{if(free()){catSay('Мяв!');return true}return false};
 }};
 
