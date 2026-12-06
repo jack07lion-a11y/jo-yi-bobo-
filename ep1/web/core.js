@@ -7,21 +7,26 @@ const IMG={}; let DATA=null, PACK={img:{},snd:{}};
 function loadImg(n){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r()};i.onerror=()=>{console.error('img',n);r()};i.src=PACK.img[n]?'data:image/png;base64,'+PACK.img[n]:'a/'+n+'.png'})}
 /* one-time download with real progress (0 → 100 %), kept in the browser cache so later starts need no network */
 const DL={total:0,done:0,cache:null,vids:{},ver:'v1',cb:()=>{}};
-async function dlOpen(){try{DL.cache=await caches.open('joyi-'+DL.ver);for(const k of await caches.keys())if(k.startsWith('joyi-')&&k!=='joyi-'+DL.ver)await caches.delete(k)}catch(e){DL.cache=null}}
+const IDBS={db:null,open(){return new Promise(r=>{try{const q=indexedDB.open('joyi-dl',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>{this.db=q.result;r(true)};q.onerror=()=>r(false)}catch(e){r(false)}})},
+ get(k){return new Promise(r=>{try{const q=this.db.transaction('f').objectStore('f').get(DL.ver+'|'+k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}})},
+ put(k,b){return new Promise(r=>{try{const q=this.db.transaction('f','readwrite').objectStore('f').put(b,DL.ver+'|'+k);q.onsuccess=()=>r(true);q.onerror=()=>r(false)}catch(e){r(false)}})},
+ purge(){return new Promise(r=>{try{const st=this.db.transaction('f','readwrite').objectStore('f');const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(c){if(!String(c.key).startsWith(DL.ver+'|'))c.delete();c.continue()}else r()};q.onerror=()=>r()}catch(e){r()}})}};
+async function dlOpen(){try{DL.cache=await caches.open('joyi-'+DL.ver);for(const k of await caches.keys())if(k.startsWith('joyi-')&&k!=='joyi-'+DL.ver)await caches.delete(k)}catch(e){DL.cache=null}if(!DL.cache&&await IDBS.open()){DL.idb=true;await IDBS.purge()}}
 async function dlGet(url,size){
   if(DL.cache){try{const m=await DL.cache.match(url);if(m){DL.done+=size;DL.cb();return m}}catch(e){}}
+  if(DL.idb){const b=await IDBS.get(url);if(b){DL.done+=size;DL.cb();return new Response(b,{headers:{'content-type':b.type}})}}
   const r=await fetch(url);if(!r.ok)throw new Error(url);const type=r.headers.get('content-type')||'';const parts=[];let got=0;
   if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;DL.done+=value.length;DL.cb()}}
   else{const b=await r.arrayBuffer();parts.push(new Uint8Array(b));got=b.byteLength;DL.done+=got;DL.cb()}
   if(got<size){DL.done+=size-got;DL.cb()}
-  const blob=new Blob(parts,{type});if(DL.cache){try{await DL.cache.put(url,new Response(blob,{headers:{'content-type':type}}))}catch(e){}}
+  const blob=new Blob(parts,{type});if(DL.cache){try{await DL.cache.put(url,new Response(blob,{headers:{'content-type':type}}))}catch(e){}}if(DL.idb)await IDBS.put(url,blob);
   return new Response(blob,{headers:{'content-type':type}})}
 async function dlAll(progress){
   let man={};try{man=await (await fetch('manifest.json',{cache:'no-cache'})).json();try{localStorage.setItem('joyi-man',JSON.stringify(man))}catch(e){}}catch(e){try{man=JSON.parse(localStorage.getItem('joyi-man')||'{}')}catch(e2){}}
   const files=['data.json','img.json','snd.json'].concat(Object.keys(man).filter(k=>k.endsWith('.mp4')));
   DL.ver=man._v||'v1';DL.total=files.reduce((s,f)=>s+(man[f]||1e5),0);await dlOpen();
   DL.cb=()=>progress(Math.min(.97,DL.done/DL.total));
-  const first=!DL.cache||!(await DL.cache.match('img.json'));const note=$('#loadnote');if(note&&first)note.textContent='Бозӣ як бор боргирӣ мешавад ('+Math.round(DL.total/1048576)+' МБ), баъд бе интернет кор мекунад.';
+  const first=DL.idb?!(await IDBS.get('img.json')):(!DL.cache||!(await DL.cache.match('img.json')));const note=$('#loadnote');if(note&&first)note.textContent='Бозӣ як бор боргирӣ мешавад ('+Math.round(DL.total/1048576)+' МБ), баъд бе интернет кор мекунад.';
   const res={};for(const f of files)res[f]=await dlGet(f,man[f]||1e5);
   for(const f of files)if(f.endsWith('.mp4'))DL.vids[f]=URL.createObjectURL(await res[f].blob());
   return res}

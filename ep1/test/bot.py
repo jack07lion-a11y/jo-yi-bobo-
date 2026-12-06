@@ -18,7 +18,7 @@ B.go=async(x,max=60,run=true)=>{const z=Z.name;let cool=0;for(let i=0;i<max*60;i
 B.ok=(c,msg)=>{if(!c)B.log.push('FAIL '+msg+' @'+Z.name+' '+Math.round(P.x)+','+Math.round(P.y)+' lock '+P.lock+' dlg '+(dlg&&dlg.text))};
 B.tap=async(w=1)=>{B.ev('tap');await B.sec(w)};
 B.drag=async(dir,c,max=20)=>{const p={key:true,x:-1,y:-1,sx:-1,sy:-1,moved:0};In.q.push({k:'hold',p});await B.tick(3);const g=!!grab;In.keys={[dir>0?'ArrowRight':'ArrowLeft']:1};await B.till(()=>c()||!grab,max);In.keys={};In.q.push({k:'release',p});await B.sec(.5);return g};
-const f=flag;
+window.f=flag;
 B.zones={
  async road(){await B.idle();await B.go(1050);await B.idle();await B.go(1120);B.ok(await B.drag(1,()=>false,6),'grab log');B.ok(f('logX')>1250,'log pushed '+f('logX'));await B.go(1500);B.ok(P.y<=162,'on ledge');await B.go(1850);await B.idle();await B.go(1872);await B.tap();await B.idle();await B.go(1905);B.ev('up');await B.sec(1);await B.idle();B.ok(f('bird'),'bird saved');await B.go(2895,90)},
  async gorge(){await B.idle();await B.go(1250);await B.idle();await B.go(1285);B.ok(await B.drag(1,()=>f('plank'),20),'grab plank');B.ok(f('plank'),'plank placed');await B.idle();await B.go(1830);await B.idle();await B.go(1900);Z.onCat();await B.sec(1);await B.idle(40);B.ok(f('ladder'),'ladder');await B.go(1946);B.ev('up');await B.sec(3);B.ok(P.y<140,'up ladder');await B.go(2520,60);await B.idle();Z.safe=undefined;for(const x of [2590,2650,2730,2800]){await B.go(x)}await B.go(2895,60)},
@@ -49,7 +49,7 @@ async def main():
     only=sys.argv[1:] 
     srv=subprocess.Popen([sys.executable,'-m','http.server','8766','-d','web'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
     async with async_playwright() as p:
-        b=await p.chromium.launch()
+        b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--no-sandbox'])
         pg=await b.new_page(viewport={'width':844,'height':390})
         errs=[]
         pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
