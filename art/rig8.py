@@ -13,9 +13,11 @@ def pose(ph,amp=.52,run=0.0):
     legs=[];arms=[]
     for off in (0,math.pi):
         q=ph+off; legs.append((amp*math.sin(q)+run*.12, .12+max(0,math.cos(q))*(.85+run*.9)))
-        arms.append((-amp*1.05*math.sin(q), .35+run*1.2-.2*math.sin(q)))
-    low=max(math.cos(t)*17+math.cos(t-n)*16 for t,n in legs); air=run*max(0,math.sin(ph*2))*3
-    return tuple(legs),tuple(arms),33-low-air,.06+run*.2
+        # arms swing against the legs; the elbow folds as the hand comes forward (more so when running)
+        sw=-math.sin(q); arms.append((amp*1.55*sw*(1+run*.35), .28+run*1.15+max(0,sw)*(.55+run*.5)))
+    low=max(math.cos(t)*17+math.cos(t-n)*16 for t,n in legs); air=run*max(0,abs(math.sin(ph))-.55)*9
+    bob=(1-abs(math.cos(ph)))*(1.4+run*1.2)   # the body rises over the planted leg
+    return tuple(legs),tuple(arms),33-low-air-bob,.08+run*.24
 def view_hero(view,legs,arms,hip,lean,outfit='au',blink=False,mouth=0,pack=True,wave=None):
     th=TH[view]; s,c=math.sin(th),math.cos(th); back=c<-.3
     p=P(130,120); o=OUT[outfit]; CX=62
