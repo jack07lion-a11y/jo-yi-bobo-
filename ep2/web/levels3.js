@@ -19,7 +19,7 @@ LEVELS.field={init(z){
   const tr=triggers([{x:260,fn:()=>cut(async()=>{await say(me,'Бобоҷон дар киштзор аст. Мурғонҳо ҳам аз шодӣ хондан гирифтанд.');await catSay('Мяв!')})},
     {x:1180,fn:()=>cut(async()=>{state='work';Cam.focus={x:bx-60,y:0};await wait(.8);await say(speak(bx,110),'Ёвар, писарам! Бингар, имсол гандум чӣ хел қад кашидааст.','v_old');await say(me,'Бобоҷон, офтоб баланд шуд. Каме дар соя нишинед.');
         await say(speak(bx,110),'Нишастан ба пире мерасад, ки умре кор накардааст. Ман ҳоло дар ин замин…','v_old');state='work';await wait(.6);Snd.play('thud',.5,1.5);
-        await say(speak(bx,110),'Оҳ… дилам…','v_old');state='down';Snd.play('thud',.8);Cam.shake=.4;dust(bx,gy(bx),12);await wait(.8);Cam.focus=null;
+        await say(speak(bx,110),'Оҳ… дилам…','v_old');state='down';bobo.off=false;Snd.play('thud',.8);Cam.shake=.4;dust(bx,gy(bx),12);await wait(.8);Cam.focus=null;
         await say(me,'Бобо! Бобоҷон!');await catSay('Мяв! Мяв!');Snd.play('meow3',.9)})}]);
   /* the walk home with the old man on the shoulder */
   let said=0;
@@ -124,7 +124,7 @@ LEVELS.grave={init(z){
   const sto=add({g:'tap',x:GX,r:130,when:()=>filled>=6&&!stone,run(){cut(async()=>{P.pose='kneel';await wait(.6);stone=true;Snd.play('thud',.6,.8);dust(GX+6,gy(GX),10,'#8c8478');P.pose=null;await wait(.6)})}});
   const pray=add({g:'hold',x:GX,r:110,noJoy:true,when:()=>stone&&!dua,
     start(o){o.t0=G.t;P.pose='up';Snd.loop('hum3',.4,'fx',.3)},end(o){P.pose=null;Snd.loop('hum3',0,'fx',.3);if(G.t-o.t0>3.2&&!dua)finishDua()}});
-  async function finishDua(){dua=true;stage=2;setFlag('g_stage',2);Snd.play('good',.5);Z.holding=null;await cut(async()=>{P.pose=null;await wait(.8);
+  async function finishDua(){dua=true;stage=2;house.off=false;setFlag('g_stage',2);Snd.play('good',.5);Z.holding=null;await cut(async()=>{P.pose=null;await wait(.8);
       await caption('Ёвар барои бобо дуо хонд. Ҳама дастҳоро ба дуо бардоштанд.',3.6);
       weather({rain:.55,wind:.5,storm:.3});Snd.play('thunder',.4);await wait(2);
       await say(me,'Обу ҳаво тағйир ёфт… Гӯё осмон ҳам мегиряд.');await say(me,'Бояд ба хона баргардам.');
@@ -132,5 +132,5 @@ LEVELS.grave={init(z){
       await wait(.6)})}
   z.onCat=()=>{if(free()){catSay('Мяв…');return true}return false};
   z.screen=()=>{if(stage>=2&&!kitDone&&near(90,260)&&free())hintAt('tap',90,150,'Ба дар ламс кун')};
-  if(stage>=2){px=GX+2000;weatherNow({rain:.55,wind:.5,storm:.3});dug=8;laid=true;filled=6;stone=true;dua=true}
+  if(stage>=2){px=GX+2000;weatherNow({rain:.55,wind:.5,storm:.3});dug=8;laid=true;filled=6;stone=true;dua=true;house.off=false}
 }};

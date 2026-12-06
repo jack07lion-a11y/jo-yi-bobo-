@@ -121,10 +121,10 @@ LEVELS.valley={init(z){
     {x:900,fn:()=>cut(async()=>{await say(me,'Ин одамон зиндаанд, аммо сангу шудаанд. Чӣ тавр бедор кунам?');if(flag('hoopoe')===1)await say(speak(P.x+40,P.y-140),'Санги чоҳи хушк… дар назди он тухм бикор!','v_hoopoe')})}]);
   add({g:'tap',x:WX,r:90,when:()=>!woke&&N('seeds')>0,run(){cut(async()=>{const i=await ask(me,'Ман се тухм дорам: аз бобо. Яке аз он ин ҷо мешинонам?',['Ҳа, мешинонам.','Не, нигоҳ медорам.'],'v_yovar');
       if(i===0){setFlag('seeds',N('seeds')-1);P.pose=()=>['kneel',2];await wait(1.2);P.pose=null;Snd.play('growth',.8);sparkle(WX,gy(WX)-20,24);
-        woke=true;setFlag('village',1);Wx.frozen=false;weather({rain:.3,wind:.3});z.gray=0;Snd.play('good',.7);await say(me,'Ва қатраи аввал афтод…');await wait(1)}
+        woke=true;setFlag('village',1);Wx.frozen=false;weather({rain:.3,wind:.3});z.gray=0;Snd.play('good',.7);await say(me,'Ва қатраи аввал афтод…');await wait(1);setFlag('valleyDone',1);weatherSound([['rainL',.5]]);await say(speak(WX+80,gy(WX)-90),'Вақт гузашт! Мо ҳазор сол интизор будем.','v_gardener');await say(speak(WX+80,gy(WX)-90),'Ту қатраеро шинондӣ, ки то абад ҷорист. Шукр!','v_gardener');await say(me,'Умри ҷовид ин нест. Он дар кори нек аст.')}
       else await say(me,'Не… шояд баъдтар.')})},
     update(){if(!woke&&near(WX,100)&&free())hintAt('tap',WX,gy(WX)-80,'Тухм шинонидан. Ламс кун')}});
-  z.update=()=>{if(woke&&!done){done=true;setFlag('valleyDone',1);cut(async()=>{weatherSound([['rainL',.5]]);await say(speak(WX+80,gy(WX)-90),'Вақт гузашт! Мо ҳазор сол интизор будем.','v_gardener');await say(speak(WX+80,gy(WX)-90),'Ту қатраеро шинондӣ, ки то абад ҷорист. Шукр!','v_gardener');await say(me,'Умри ҷовид ин нест. Он дар кори нек аст.')})}
+  z.update=()=>{
     weatherSound([['frozen',woke?.15:.5],['rainL',woke?.45:0]]);tr();
     if(woke){if(!dlg)exitAt(2940)}else if(P.x>2000){P.x=2000;if(free())think(N('seeds')>0?'Вақт ҳанӯз ҳам ист. Бояд чизе кунам.':'Тухм надорам. Ҳеҷ чиз карда наметавонам.')}};
   z.onCat=()=>{if(free()){catSay('Мяв.');return true}return false};
