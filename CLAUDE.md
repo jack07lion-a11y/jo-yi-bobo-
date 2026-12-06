@@ -64,3 +64,10 @@ These messages are known and harmless: two 404s (img.json/snd.json), `go fail ma
 `ep1/dist/` is published as a claude.ai artifact (title «Ҷӯйи бобо», id `e44f28cb-d7cf-47bd-944d-f1c1aea5172b`)
 with the `db` and `user` capabilities; progress is stored per user and mirrored in localStorage.
 Read the artifact's current version before republishing, and publish only when the owner asks.
+
+## Episode 2 («Борон», placeholder title) — `ep2/`
+Same engine forked (`ep2/web/`), new files: `weather.js` (rain/wind/lightning/water simulation), `lib.js` (helpers, ORDER), `levels3-5.js` (14 zones: field, bed, grave, rainroad, mill, grove, ravine, cliff, dunes, ruins, alchemy, valley, tree, oasis).
+Art/sound: `ep2/export.py`, `paint.py`, `sfx.py`, `creatures.py`, `props.py`. `sh ep2/regen.sh` rebuilds everything + `ep2/dist`. Save key `joyi-bobo-ep2-save-v1`.
+Tests: `python3 ep2/test/shot.py zone x sec out.png [flags]`, `python3 ep2/test/bot.py [zone ...]`. Script and choice table: `ep2/SCRIPT.md`.
+Gotchas: never run two `cut()`s that both call `say()` at once (the first dialogue deadlocks); `nextZone()` returns if `Z.leaving` is already set; `z.start` is called from `enterZone`.
+Open: trailer `a/intro2.mp4` (30-35 s), phone playtest, scripture confirmation, Ep1 fixes (after Ep2 is done).
