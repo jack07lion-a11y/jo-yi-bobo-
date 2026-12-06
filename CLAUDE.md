@@ -61,7 +61,7 @@ These messages are known and harmless: two 404s (img.json/snd.json), `go fail ma
 - Trailer capture frames and rendered videos.
 
 ## Publishing
-`ep1/dist/` is published as a claude.ai artifact (title «Ҷӯйи бобо», id `e44f28cb-d7cf-47bd-944d-f1c1aea5172b`)
+`ep1/dist/` is published as a claude.ai artifact (title «Ҷӯйи бобо», id `db239014-24c1-4ca8-a51d-a576a31bb750`; the older id `e44f28cb-…` was not reachable); Episode 2: `7c0a789b-e4d3-4714-9f07-16c6f2098d51`
 with the `db` and `user` capabilities; progress is stored per user and mirrored in localStorage.
 Read the artifact's current version before republishing, and publish only when the owner asks.
 
@@ -71,3 +71,5 @@ Art/sound: `ep2/export.py`, `paint.py`, `sfx.py`, `creatures.py`, `props.py`. `s
 Tests: `python3 ep2/test/shot.py zone x sec out.png [flags]`, `python3 ep2/test/bot.py [zone ...]`. Script and choice table: `ep2/SCRIPT.md`.
 Gotchas: never run two `cut()`s that both call `say()` at once (the first dialogue deadlocks); `nextZone()` returns if `Z.leaving` is already set; `z.start` is called from `enterZone`.
 Open: trailer `a/intro2.mp4` (30-35 s), phone playtest, scripture confirmation, Ep1 fixes (after Ep2 is done).
+
+Both episodes download once (progress 0→100 %, `DL` in core.js, Cache API with IndexedDB fallback, `manifest.json` from build.py) and then run offline. Ep1 has two ~20 s interludes (`ep1/clips/make.py`, played after zones river and cave).
