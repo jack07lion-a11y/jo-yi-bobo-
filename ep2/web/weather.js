@@ -47,7 +47,7 @@ function drawWeatherFront(dt){
   if(Wx.frozen){drawHang();return}
   /* wind-blown leaves, petals and sand */
   const cols=Wx.kind==='sand'?['#e8cc90','#c8a468','#f4e0b0','#b8945c']:Wx.kind==='petal'?['#ffd8e0','#ffb8c8','#ffffff','#ffe8a0']:Wx.kind==='ash'?['#fff0b0','#ffd860','#fffbe0','#ffe890']:['#6c8a3a','#a3a845','#c08c3c','#7c5c30'];
-  for(const l of Wx.leaves){const X=sx(l.x),Y=sy(l.y),s=Cam.z*SC*l.s;cx.save();cx.translate(X,Y);if(Wx.kind==='sand'){cx.fillStyle=cols[l.c];cx.globalAlpha=.7;cx.fillRect(0,0,2*Cam.z*SC,1.4*Cam.z*SC)}else{cx.rotate(l.rot);cx.scale(1,Math.abs(Math.cos(l.ph*.7))*.8+.2);cx.fillStyle=cols[l.c];cx.fillRect(-2.6*s,-1.4*s,5.2*s,2.8*s);cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(-2.6*s,0,5.2*s,.6*s)}cx.restore()}
+  for(const l of Wx.leaves){const X=sx(l.x),Y=sy(l.y),s=Cam.z*SC*l.s;cx.save();cx.translate(X,Y);if(Wx.kind==='sand'){cx.fillStyle=cols[l.c];cx.globalAlpha=.7;cx.fillRect(0,0,2*Cam.z*SC,1.4*Cam.z*SC)}else{cx.rotate(l.rot);cx.scale(1,Math.abs(Math.cos(l.ph*.7))*.8+.2);cx.fillStyle=cols[l.c];if(Wx.kind==='petal'||Wx.kind==='ash'){cx.globalAlpha=.8;cx.beginPath();cx.ellipse(0,0,1.7*s,.9*s,0,0,7);cx.fill()}else{cx.fillRect(-2.6*s,-1.4*s,5.2*s,2.8*s);cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(-2.6*s,0,5.2*s,.6*s)}}cx.restore()}
   /* near rain sheets: the heavy ones in front of the hero */
   if(r>.02){cx.save();drawRainSheet(.4,Math.round(90*r),34,820,.34+.2*r,2,3);drawRainSheet(.9,Math.round(34*r),52,1100,.42+.2*r,2.6,4);cx.restore()}
   /* fog banks drifting with the wind */
