@@ -19,22 +19,26 @@ B.ok=(c,msg)=>{if(!c)B.log.push('FAIL '+msg+' @'+Z.name+' '+Math.round(P.x)+','+
 B.tap=async(w=1)=>{B.ev('tap');await B.sec(w)};
 B.drag=async(dir,c,max=20)=>{const p={key:true,x:-1,y:-1,sx:-1,sy:-1,moved:0};In.q.push({k:'hold',p});await B.tick(3);const g=!!grab;In.keys={[dir>0?'ArrowRight':'ArrowLeft']:1};await B.till(()=>c()||!grab,max);In.keys={};In.q.push({k:'release',p});await B.sec(.5);return g};
 B.skip=async()=>{for(let i=0;i<6;i++){B.ev('tap');await B.sec(.4)}};
+B.hold=async(sec)=>{const p={key:true,x:-1,y:-1,sx:-1,sy:-1,moved:0};In.q.push({k:'hold',p});await B.sec(sec);In.q.push({k:'release',p});await B.sec(.5)};
+B.at=async(x,n=1,w=1)=>{await B.go(x,60);await B.idle(40);for(let i=0;i<n;i++){await B.tap(w);await B.idle(60)}};
+B.rub=async(n)=>{for(let i=0;i<n;i++){B.ev('rub');await B.sec(.15)}};
 B.zones={
- async field(){await B.idle(120);await B.till(()=>Z.name!=='field',200)},
- async bed(){await B.till(()=>Z.name!=='bed',400)},
- async grave(){await B.idle(60);for(let i=0;i<60;i++){B.ev('rub');await B.sec(.15)}await B.sec(2);B.ev('down');for(let i=0;i<20;i++){B.ev('tap');await B.sec(.3)}await B.till(()=>Z.name!=='grave',300)},
- async rainroad(){await B.idle();await B.go(1700);for(let i=0;i<14;i++){B.ev('rub');await B.sec(.2)}await B.idle(40);await B.go(3200,120)},
- async mill(){await B.idle();await B.go(3200,120)},
- async grove(){await B.idle();await B.go(3050,150)},
- async ravine(){await B.idle();await B.go(520,40);await B.tap();await B.idle(40);await B.tap();await B.idle(60);await B.go(2650,150)},
+ async field(){await B.idle();await B.go(1200,60);await B.idle(90);await B.go(1540,30,false);await B.idle();await B.tap(1);await B.idle(90);await B.go(2400,150,false);await B.till(()=>Z.name!=='field',30)},
+ async bed(){await B.till(()=>Z.name!=='bed',200)},
+ async grave(){await B.idle();await B.go(1700,80);await B.idle(60);await B.rub(24);await B.idle(40);B.ev('down_swipe');await B.sec(3);await B.idle(40);for(let i=0;i<6;i++){await B.tap(.8)}await B.tap(1.5);await B.idle(40);await B.hold(4.5);await B.idle(60);B.ok(f('g_stage')===2,'dua');await B.go(90,60);await B.tap(1);await B.idle(60);await B.till(()=>Z.name!=='grave',30)},
+ async rainroad(){await B.idle();await B.go(1700,80);await B.idle(60);await B.go(1900,30);await B.rub(14);await B.idle(90);B.ok(f('hoopoeFree'),'freed');await B.go(3200,120)},
+ async mill(){await B.idle();await B.go(1480,60);for(let i=0;i<2;i++){await B.go(1530+i*40,20);await B.drag(-1,()=>f('x'),8)}await B.idle(60);await B.go(1640,20);for(let i=0;i<80;i++){B.ev('circle',{d:.5});await B.sec(.1)}await B.idle(90);B.ok(f('millFixed'),'mill fixed');B.choice=0;await B.go(1700,20);await B.idle(120);await B.go(2500,100)},
+ async grove(){await B.idle();await B.at(1200);await B.idle(60);await B.at(1450);await B.go(1950,60);await B.go(1940,10);await B.drag(1,()=>f('cub'),12);await B.idle(90);await B.go(3000,100)},
+ async ravine(){await B.idle();await B.go(500,40);await B.tap();await B.idle(60);await B.tap();await B.idle(120);B.ok(f('crossed'),'crossed');await B.go(2650,150)},
  async cliff(){await B.idle();await B.go(2500,200)},
- async dunes(){await B.idle();await B.go(3450,200)},
- async ruins(){await B.idle();await B.go(3100,200)},
- async alchemy(){await B.idle();await B.go(2200,120)},
- async valley(){await B.idle();await B.go(3100,150)},
- async tree(){await B.idle();await B.go(2500,150)},
- async oasis(){await B.idle();await B.go(1300,60)}
+ async dunes(){await B.idle();await B.go(1860,80);await B.tap();await B.idle(90);await B.go(2290,80);await B.go(2700,60,false);B.ev('down_swipe');await B.go(2850,80);await B.idle(120);await B.go(3450,200)},
+ async ruins(){await B.idle();await B.go(700,60);await B.tap();await B.idle(40);await B.go(1230,60);await B.tap(1);await B.tap(1);await B.idle(30);await B.go(1500,40);await B.tap();await B.idle(30);await B.go(1900,60);await B.idle(30);await B.tap(1);await B.idle(120);await B.go(3100,200)},
+ async alchemy(){await B.idle();await B.at(1130);await B.idle(90);await B.at(1360);await B.idle(120);await B.go(2200,120)},
+ async valley(){await B.idle();await B.go(1450,120);await B.idle(60);await B.tap(1);await B.idle(120);await B.go(3100,150)},
+ async tree(){await B.idle();await B.at(1330);await B.idle(150);await B.go(1700,60);await B.tap(1);await B.idle(200);await B.go(2500,150)},
+ async oasis(){await B.idle();await B.go(1100,60);await B.idle(120);for(let i=0;i<3;i++){await B.go(1990+i*60,40);await B.drag(-1,()=>f('hut')>i,10)}await B.idle(80);await B.go(1680,40);await B.tap();await B.idle(60);await B.go(1500,40);await B.idle(300)}
 };
+0;
 """
 async def main():
     only=sys.argv[1:]
