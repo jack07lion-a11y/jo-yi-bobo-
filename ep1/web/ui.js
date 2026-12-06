@@ -68,10 +68,17 @@ G.toMenu=toMenu;
 function start(i){state='game';paused=false;G.slotIndex=i;G.slot=slots()[i];hud();const z=G.slot.zone||'road';G.t=G.t||0;enterZone(z,G.slot.x||0)}
 function play(i){goFull();Snd.init();const s=slots()[i];if(!s)return newGame(i);if(s.flags.done){if(!s.flags.part2){delete s.flags.done;s.flags.part2=1;s.zone='storm'}else{s.flags={introSeen:1};s.zone='road'}delete s.x}start(i)}
 function newGame(i){goFull();Snd.init();slots()[i]={zone:'road',flags:{},time:0,updated:Date.now()};Save.commit();intro(()=>start(i))}
-function intro(done){state='intro';Snd.quiet();ui.innerHTML='';const v=el('video');v.id='vid';v.src='a/intro.mp4';v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.volume=clamp(Save.data.set.fx,0,1);
+function intro(done){state='intro';Snd.quiet();ui.innerHTML='';const v=el('video');v.id='vid';v.src=(DL.vids['a/intro.mp4']||'a/intro.mp4');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.volume=clamp(Save.data.set.fx,0,1);
   let over=false;const end=()=>{if(over)return;over=true;v.pause();done()};v.onended=end;v.onerror=end;ui.appendChild(v);
   let skip=null;v.onclick=()=>{if(v.paused){v.play();return}if(skip)return;skip=btn('Гузаштан',end,'plain');skip.id='skip';ui.appendChild(skip);setTimeout(()=>{if(skip){skip.remove();skip=null}},3200)};
   const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(end)})}
+
+/* a short interlude between parts of the story: plays over the game, can be skipped by tapping twice */
+window.CLIPFOR={river:1,cave:1};
+function playClip(src){return new Promise(res=>{const was=paused;paused=true;Snd.quiet();const v=el('video');v.id='vid';v.src=(DL.vids[src]||src);v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.volume=clamp(Save.data.set.fx,0,1);
+  let over=false,skip=null;const end=()=>{if(over)return;over=true;try{v.pause()}catch(e){}v.remove();if(skip)skip.remove();paused=was;res()};v.onended=end;v.onerror=end;ui.appendChild(v);
+  v.onclick=()=>{if(skip)return;skip=btn('Гузаштан',end,'plain');skip.id='skip';ui.appendChild(skip);setTimeout(()=>{if(skip){skip.remove();skip=null}},3200)};
+  const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(end)})})}
 G.onEnd=()=>{persist();Snd.quiet();menu()};
 G.onSave=()=>{if(state==='menu')menu();else if(state==='slots')slotScreen()};
 /* ---------- the living picture behind the menu ---------- */

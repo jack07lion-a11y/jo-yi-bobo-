@@ -292,7 +292,7 @@ async function enterZone(name,x){
   fade={a:1,t:0,speed:1.1};
   LEVELS[name].start&&LEVELS[name].start(Z);
 }
-async function nextZone(){if(Z.leaving)return;Z.leaving=true;P.lock=1;fade.t=1;fade.speed=1.6;const i=ORDER.indexOf(Z.name);await wait(.8);enterZone(ORDER[i+1],0)}
+async function nextZone(){if(Z.leaving)return;Z.leaving=true;P.lock=1;fade.t=1;fade.speed=1.6;const i=ORDER.indexOf(Z.name);await wait(.8);if(window.CLIPFOR&&CLIPFOR[Z.name]&&!flag('clip_'+Z.name)&&window.playClip){setFlag('clip_'+Z.name,1);await playClip('a/clip_'+Z.name+'.mp4')}enterZone(ORDER[i+1],0)}
 async function respawn(){if(Z.respawning)return;Z.respawning=true;fade.t=1;fade.speed=3;P.lock++;P.hidden=true;P.st='walk';P.y=228;await wait(.55);const x=Z.safe||G.slot.x||60;P.x=x;const f=floorAt(x,0,0);P.y=f?f.y:228;P.hidden=false;P.lock--;P.st='walk';Cat.x=x-26;Cat.y=P.y;Cat.arc=null;fade.t=0;Z.respawning=false;Z.onRespawn&&Z.onRespawn()}
 /* ---------- gestures to actions ---------- */
 function nearest(g){let b=null,bd=1e9;for(const o of Z.objs){if(o.off||o.g!==g||(o.when&&!o.when()))continue;const d=Math.abs(P.x-o.x);if(d<(o.r||40)&&d<bd&&Math.abs(P.y-(o.gy??o.y??P.y))<(o.ry||90)){b=o;bd=d}}return b}

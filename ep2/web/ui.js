@@ -68,7 +68,7 @@ G.toMenu=toMenu;
 function start(i){state='game';paused=false;G.slotIndex=i;G.slot=slots()[i];hud();const z=G.slot.zone||'field';G.t=G.t||0;enterZone(z,G.slot.x||0)}
 function play(i){goFull();Snd.init();const s=slots()[i];if(!s)return newGame(i);if(s.flags.done){s.flags={};s.zone='field';delete s.x}start(i)}
 function newGame(i){goFull();Snd.init();slots()[i]={zone:'field',flags:{},time:0,updated:Date.now()};Save.commit();intro(()=>start(i))}
-function intro(done){state='intro';Snd.quiet();ui.innerHTML='';const v=el('video');v.id='vid';v.src='a/intro2.mp4';v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.volume=clamp(Save.data.set.fx,0,1);
+function intro(done){state='intro';Snd.quiet();ui.innerHTML='';const v=el('video');v.id='vid';v.src=(DL.vids['a/intro2.mp4']||'a/intro2.mp4');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.volume=clamp(Save.data.set.fx,0,1);
   let over=false;const end=()=>{if(over)return;over=true;v.pause();done()};v.onended=end;v.onerror=end;ui.appendChild(v);
   let skip=null;v.onclick=()=>{if(v.paused){v.play();return}if(skip)return;skip=btn('Гузаштан',end,'plain');skip.id='skip';ui.appendChild(skip);setTimeout(()=>{if(skip){skip.remove();skip=null}},3200)};
   const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(end)})}

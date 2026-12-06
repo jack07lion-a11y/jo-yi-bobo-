@@ -5,16 +5,37 @@ const $=s=>document.querySelector(s);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,u)=>a+(b-a)*clamp(u,0,1), ease=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
 const IMG={}; let DATA=null, PACK={img:{},snd:{}};
 function loadImg(n){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r()};i.onerror=()=>{console.error('img',n);r()};i.src=PACK.img[n]?'data:image/png;base64,'+PACK.img[n]:'a/'+n+'.png'})}
-async function pack(k){try{const r=await fetch(k+'.json');if(r.ok)PACK[k]=await r.json()}catch(e){}}
+/* one-time download with real progress (0 → 100 %), kept in the browser cache so later starts need no network */
+const DL={total:0,done:0,cache:null,vids:{},ver:'v1',cb:()=>{}};
+async function dlOpen(){try{DL.cache=await caches.open('joyi-'+DL.ver);for(const k of await caches.keys())if(k.startsWith('joyi-')&&k!=='joyi-'+DL.ver)await caches.delete(k)}catch(e){DL.cache=null}}
+async function dlGet(url,size){
+  if(DL.cache){try{const m=await DL.cache.match(url);if(m){DL.done+=size;DL.cb();return m}}catch(e){}}
+  const r=await fetch(url);if(!r.ok)throw new Error(url);const type=r.headers.get('content-type')||'';const parts=[];let got=0;
+  if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;DL.done+=value.length;DL.cb()}}
+  else{const b=await r.arrayBuffer();parts.push(new Uint8Array(b));got=b.byteLength;DL.done+=got;DL.cb()}
+  if(got<size){DL.done+=size-got;DL.cb()}
+  const blob=new Blob(parts,{type});if(DL.cache){try{await DL.cache.put(url,new Response(blob,{headers:{'content-type':type}}))}catch(e){}}
+  return new Response(blob,{headers:{'content-type':type}})}
+async function dlAll(progress){
+  let man={};try{man=await (await fetch('manifest.json',{cache:'no-cache'})).json();try{localStorage.setItem('joyi-man',JSON.stringify(man))}catch(e){}}catch(e){try{man=JSON.parse(localStorage.getItem('joyi-man')||'{}')}catch(e2){}}
+  const files=['data.json','img.json','snd.json'].concat(Object.keys(man).filter(k=>k.endsWith('.mp4')));
+  DL.ver=man._v||'v1';DL.total=files.reduce((s,f)=>s+(man[f]||1e5),0);await dlOpen();
+  DL.cb=()=>progress(Math.min(.97,DL.done/DL.total));
+  const first=!DL.cache||!(await DL.cache.match('img.json'));const note=$('#loadnote');if(note&&first)note.textContent='Бозӣ як бор боргирӣ мешавад ('+Math.round(DL.total/1048576)+' МБ), баъд бе интернет кор мекунад.';
+  const res={};for(const f of files)res[f]=await dlGet(f,man[f]||1e5);
+  for(const f of files)if(f.endsWith('.mp4'))DL.vids[f]=URL.createObjectURL(await res[f].blob());
+  return res}
+async function pack(k){try{if(DL.res&&DL.res[k+'.json'])PACK[k]=await DL.res[k+'.json'].json();else{const r=await fetch(k+'.json');if(r.ok)PACK[k]=await r.json()}}catch(e){}}
 function soundBytes(n){const s=PACK.snd[n];if(!s)return fetch('a/snd/'+n+'.mp3').then(r=>r.arrayBuffer());const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return Promise.resolve(u.buffer)}
 async function loadAll(progress){
-  DATA=await (await fetch('data.json')).json();progress(.05);await Promise.all([pack('img'),pack('snd')]);progress(.5);
+  try{DL.res=await dlAll(progress)}catch(e){DL.res=null}
+  DATA=DL.res&&DL.res['data.json']?await DL.res['data.json'].json():await (await fetch('data.json')).json();progress(.98);await Promise.all([pack('img'),pack('snd')]);progress(1);
   const names=Object.keys(DATA.sprites).filter(n=>n!=='washer'&&n!=='masonarm').concat(
    ['cart','wheel','stonewheel','nest','washer','washhand','mason','masonhand','masonarm','skin_s','skin_w','skin_l','colo','treehand','lhand','log','stick','boughs','shape0','shape1','shape2','hole0','hole1','hole2','chime0','chime1','chime2','chime3','plank','rock0','rock1','rock2','slab','rocks3','apple','stepstone','colossus',
     'm1','m2','f1','front','cloud0','cloud1','cloud2','cloud3','cloud4','cloud5','vg_back','vg_near','forest','forest2','spires','spires2','hills','swamp','swamp2','cave1','cave2','deep1','deep2']);
   for(const z in DATA.zones) names.push('g_'+z,'d_'+z);
   const u=[...new Set(names)]; let k=0;
-  await Promise.all(u.map(n=>loadImg(n).then(()=>progress(.5+.5*(++k/u.length)))));
+  await Promise.all(u.map(n=>loadImg(n).then(()=>progress(.98+.02*(++k/u.length)))));
 }
 /* ---------- sound ---------- */
 const Snd={ctx:null,buf:{},loops:{},vol:{nature:.9,fx:.9,music:.7},
