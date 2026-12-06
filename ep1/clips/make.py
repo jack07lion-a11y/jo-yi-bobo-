@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 FPS=20
 CLIPS={
  'river':{'amb':['river','forest'],'sc':[('camp',200,'{}',5,'Ҷӯй хушк шуд, деҳа ташна монд.'),('mason',300,'{}',5,'Ҳар қадам — як кори хуб.'),('marsh',200,'{}',5,'Ботлоқ роҳро танг кард.'),('washer',200,'{}',5,'Аммо дастҳо ёфт мешаванд.')]},
- 'cave':{'amb':['cave','water'],'sc':[('lake',200,'{}',5,'Дар торикӣ ҳам роҳ ҳаст.'),('spring',300,'{}',5,'Овози об наздик мешавад.'),('storm',200,'{}',5,'Ва пеш аз субҳ — тӯфон.'),('spring',900,'{}',5,'Ёвар қадам мемонад.')]},
+ 'cave':{'amb':['cave','water'],'sc':[('lake',200,'{}',5,'Дар торикӣ ҳам роҳ ҳаст.'),('spring',300,'{}',5,'Овози об наздик мешавад.'),('spring',1500,'{}',5,'Ва пеш аз субҳ — тӯфон наздик аст.'),('spring',900,'{}',5,'Ёвар қадам мемонад.')]},
 }
 async def one(name,c):
     d='clips/fr_'+name;shutil.rmtree(d,ignore_errors=True);os.makedirs(d);n=0
@@ -19,7 +19,7 @@ async def one(name,c):
                 await pg.evaluate("window.say=async()=>{};window.ask=async()=>0;window.think=()=>{};for(let i=0;i<90;i++)step(1/60)")
                 N=int(secs*FPS)
                 for i in range(N):
-                    await pg.evaluate("In.keys={ArrowRight:1};for(let k=0;k<3;k++)step(1/60);render(1/60);1")
+                    await pg.evaluate("In.keys={ArrowRight:1};for(let k=0;k<3;k++)step(1/60);hint=null;banner=null;render(1/60);1")
                     a=min(1,i/10,(N-i)/10)
                     await pg.evaluate("""(([t,a])=>{let c=document.getElementById('cap');if(!c){c=document.createElement('div');c.id='cap';c.style.cssText='position:fixed;left:0;right:0;bottom:34px;text-align:center;color:#f6ecd6;font:600 30px serif;text-shadow:0 2px 6px #000;pointer-events:none;z-index:99';document.body.appendChild(c)}c.textContent=t;c.style.opacity=a})(%s)"""%str([cap,a]).replace("'",'"'))
                     await pg.screenshot(path=f'{d}/{n:05d}.png');n+=1
