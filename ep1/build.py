@@ -2,7 +2,7 @@
 import os,json,base64,shutil,glob
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs('dist/a',exist_ok=True)
-for f in ['index.html','core.js','game.js','levels.js','levels2.js','ui.js','data.json','a/intro.mp4']: shutil.copy('web/'+f,'dist/'+f)
+for f in ['index.html','i18n.js','core.js','game.js','levels.js','levels2.js','ui.js','data.json','a/intro.mp4']: shutil.copy('web/'+f,'dist/'+f)
 b=lambda f:base64.b64encode(open(f,'rb').read()).decode()
 for k,pat in (('img','web/a/*.png'),('snd','web/a/snd/*.mp3')):
     json.dump({os.path.splitext(os.path.basename(f))[0]:b(f) for f in sorted(glob.glob(pat))},open(f'dist/{k}.json','w'),separators=(',',':'))

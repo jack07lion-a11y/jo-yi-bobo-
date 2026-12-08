@@ -1,0 +1,44 @@
+{
+"tg": {
+ "ui": {"lang":"Забон","legal":"Шартҳо ва махфият","version":"Нусха","made":"Сохта шудааст"},
+ "legal": [
+  ["Ким сохтааст","Офаранда: Ҷасурбек. Ғоя, сюжет, ном ва роҳбарии бозӣ аз ӯст. Расму овозҳо ва рамзи бозӣ бо ёрии Claude (Anthropic) сохта шудаанд."],
+  ["Кай сохта шудааст","Соли 2026. Нусхаи 1.0 — эпизоди якум, «Ҷӯйи бобо»."],
+  ["Махфият","Ин бозӣ аз ту ном, суроға, телефон, почта ё ягон маълумоти шахсӣ намепурсад. Реклама, пайгирӣ ва харид надорад. Ба микрофон, камера ва ҷойгиршавии ту дастрасӣ намегирад."],
+  ["Нигоҳдории пешрафт","Пешрафти бозӣ (се ҷойи нигоҳдорӣ ва танзимот) дар худи дастгоҳи ту нигоҳ дошта мешавад. Агар бозӣ дар платформае кушода шавад, ки ҳисоби корбарро дорад, пешрафт дар ҳамон ҳисоби ту ва аз рӯи қоидаҳои ҳамон платформа нигоҳ дошта мешавад. Ҷойи нигоҳдориро худат нест карда метавонӣ; баъди нест кардан то 10 рӯз онро баргардонидан мумкин аст."],
+  ["Интернет","Бозӣ танҳо барои боркунии худаш ба интернет ниёз дорад. Ба шахсони сеюм маълумот намефиристад."],
+  ["Кӯдакон","Мазмуни бозӣ барои ҳама синну сол мувофиқ аст: дар он зӯроварӣ ва сухани ношоям нест."],
+  ["Шартҳои истифода","Бозӣ ройгон аст ва барои истифодаи шахсӣ, ғайритиҷоратӣ пешкаш мешавад. Нусхабардорӣ, фурӯш, дигаргун кардан ва аз нав паҳн кардани бозӣ, расмҳо, овозҳо ва матнҳо бе иҷозати нависандаи он манъ аст. Ҳамаи ҳуқуқҳо ҳифз шудаанд © 2026 Ҷасурбек."],
+  ["Масъулият","Бозӣ «чунон ки ҳаст» пешкаш мешавад. Офаранда мекӯшад, ки он бе хато кор кунад, вале кафолат намедиҳад, ки пешрафти нигоҳдошташуда ҳамеша боқӣ мемонад. Қаҳрамонҳо ва ҳодисаҳо тахайюланиянд; монандӣ бо одамони воқеӣ тасодуфист."],
+  ["Тағйирот","Ин шартҳо метавонанд бо нашри нусхаи нав тағйир ёбанд. Идомаи бозӣ маънои розигии туро ба шартҳои амалкунанда дорад."]
+ ]
+},
+"uz": {
+ "ui": {"lang":"Til","legal":"Shartlar va maxfiylik","version":"Versiya","made":"Yaratilgan"},
+ "legal": [
+  ["Kim yaratgan","Yaratuvchi: Jasurbek. O‘yinning g‘oyasi, syujeti, nomi va boshqaruvi unga tegishli. Rasmlar, ovozlar va o‘yin belgisi Claude (Anthropic) yordamida yaratilgan."],
+  ["Qachon yaratilgan","2026-yil. Versiya 1.0 — birinchi epizod, «Joyi bobo»."],
+  ["Maxfiylik","Bu o‘yin sizdan ism, manzil, telefon, pochta yoki boshqa shaxsiy ma’lumot so‘ramaydi. Reklama, kuzatuv va xaridlar yo‘q. Mikrofon, kamera va joylashuvingizga kirmaydi."],
+  ["Jarayonni saqlash","O‘yin jarayoni (uchta saqlash o‘rni va sozlamalar) qurilmangizda saqlanadi. Agar o‘yin foydalanuvchi hisobi bor platformada ochilsa, jarayon o‘sha hisobingizda va o‘sha platforma qoidalariga ko‘ra saqlanadi. Saqlash o‘rnini o‘zingiz o‘chirishingiz mumkin; o‘chirgandan keyin 10 kungacha uni qaytarish mumkin."],
+  ["Internet","O‘yin faqat o‘zini yuklash uchun internetga muhtoj. Uchinchi shaxslarga ma’lumot yubormaydi."],
+  ["Bolalar","O‘yin mazmuni barcha yoshlar uchun mos: unda zo‘ravonlik va yomon so‘zlar yo‘q."],
+  ["Foydalanish shartlari","O‘yin bepul va shaxsiy, notijorat foydalanish uchun taqdim etiladi. O‘yinni, rasmlarni, ovozlarni va matnlarni muallifning ruxsatisiz ko‘chirish, sotish, o‘zgartirish va qayta tarqatish taqiqlanadi. Barcha huquqlar himoyalangan © 2026 Jasurbek."],
+  ["Mas’uliyat","O‘yin «borligicha» taqdim etiladi. Yaratuvchi uning xatosiz ishlashiga harakat qiladi, lekin saqlangan jarayon doim saqlanib qolishiga kafolat bermaydi. Qahramonlar va voqealar to‘qima; haqiqiy odamlarga o‘xshashlik tasodifiydir."],
+  ["O‘zgarishlar","Ushbu shartlar yangi versiya chiqqanda o‘zgarishi mumkin. O‘yinni davom ettirish amaldagi shartlarga roziligingizni bildiradi."]
+ ]
+},
+"ru": {
+ "ui": {"lang":"Язык","legal":"Условия и конфиденциальность","version":"Версия","made":"Создано"},
+ "legal": [
+  ["Кто создал","Автор: Жасурбек. Идея, сюжет, название и руководство игрой принадлежат ему. Рисунки, звуки и значок игры созданы при помощи Claude (Anthropic)."],
+  ["Когда создано","2026 год. Версия 1.0 — первый эпизод, «Ручей дедушки»."],
+  ["Конфиденциальность","Игра не запрашивает у тебя имя, адрес, телефон, почту или иные личные данные. В ней нет рекламы, слежки и покупок. Она не обращается к микрофону, камере и твоему местоположению."],
+  ["Сохранение прогресса","Прогресс (три слота сохранения и настройки) хранится на твоём устройстве. Если игра открыта на платформе с учётной записью, прогресс хранится в твоей записи и по правилам этой платформы. Слот можно удалить самому; после удаления его можно восстановить в течение 10 дней."],
+  ["Интернет","Интернет нужен игре только для загрузки. Она не отправляет данные третьим лицам."],
+  ["Дети","Содержание игры подходит для всех возрастов: в ней нет насилия и грубых слов."],
+  ["Условия использования","Игра бесплатна и предоставляется для личного некоммерческого использования. Копировать, продавать, изменять и распространять игру, рисунки, звуки и тексты без разрешения автора запрещено. Все права защищены © 2026 Жасурбек."],
+  ["Ответственность","Игра предоставляется «как есть». Автор старается, чтобы она работала без ошибок, но не гарантирует, что сохранённый прогресс будет жить вечно. Герои и события вымышлены; сходство с реальными людьми случайно."],
+  ["Изменения","Эти условия могут меняться с выходом новой версии. Продолжение игры означает твоё согласие с действующими условиями."]
+ ]
+}
+}

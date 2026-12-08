@@ -12,7 +12,7 @@ function layout(){const iw=innerWidth,ih=innerHeight;rot=ih>iw;const sw=rot?ih:i
 addEventListener('resize',layout);layout();
 function mapPt(e){let x=e.clientX,y=e.clientY;if(rot){const t=x;x=y;y=innerWidth-t}return[(x-box_.x)/box_.w*W,(y-box_.y)/box_.h*H]}
 function goFull(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen&&matchMedia('(pointer:coarse)').matches)d.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
-const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=T(text);return e};
 function btn(text,fn,cls){const b=el('button',cls,text);b.onclick=()=>{Snd.init();Snd.play('page',.5);fn()};return b}
 function screen_(cls){ui.innerHTML='';const s=el('div','scr '+(cls||''));ui.appendChild(s);return s}
 /* ---------- main menu ---------- */
@@ -40,6 +40,7 @@ function askDelete(i){const s=screen_('dim'),c=el('div','card');s.appendChild(c)
   r.appendChild(btn('Баъди 10 рӯз нест кун',()=>{slots()[i].deleteAt=Date.now()+10*DAY;slots()[i].changed=Date.now();Save.commit();slotScreen()},'del'))}
 /* ---------- settings, guide, about ---------- */
 function settings(back,inGame){const s=screen_('dim'),c=el('div','card');s.appendChild(c);c.appendChild(el('h2','','Танзимот'));
+  const lr=el('div','row');lr.appendChild(el('b','',UI('lang')+':'));for(const [code,nm] of LANGS)lr.appendChild(btn(nm,()=>{Save.data.set.lang=code;setLang(code);Save.commit();settings(back,inGame)},code===LANG?'first':'plain'));c.appendChild(lr);
   for(const [k,name] of [['nature','Садои табиат'],['fx','Садои қадам ва мавҷудот'],['music','Мусиқӣ']]){const l=el('label','',name),r=el('input');r.type='range';r.min=0;r.max=100;r.value=Math.round(Save.data.set[k]*100);
     r.oninput=()=>{Save.data.set[k]=r.value/100;Snd.setVol(k,r.value/100)};r.onchange=()=>{Save.commit();if(k==='fx'){Snd.init();Snd.play('meow',.8)}};
     if(rot){r.addEventListener('pointerdown',e=>slide(e,r));r.addEventListener('pointermove',e=>{if(e.buttons)slide(e,r)});r.style.pointerEvents='auto'}
@@ -55,11 +56,14 @@ function guide(back){const s=screen_('dim'),c=el('div','card');s.appendChild(c);
   for(const [a,b] of [['Маҳкам шудан','вақте замин меларзад, ангуштро беҳаракат нигоҳ дор.'],['Роҳ рафтан','ангуштро ба экран гузор ва ба чап ё рост каш. Дуртар кашӣ — медавад.'],['Ҷаҳидан ва баромадан','ба боло каш. Назди чуқурӣ, харсанг ё нардбон худаш дуруст меҷаҳад.'],['Хам шудан','ба поён каш.'],['Тела додан ва кашидан','назди чиз ангуштро нигоҳ дор, баъд ба чап ё рост каш.'],['Гирифтан ва истифода','кӯтоҳ ламс кун.'],['Ёрии мушак','мушакро ламс кун.'],['Ҳаракатҳои махсус','соиш (чапу рост), давр задан, нигоҳ доштан — дар лаҳзааш даст нишон дода мешавад.'],['Шиноварӣ','ангуштро ба ҳар сӯ каш.']]){const p=el('p');p.appendChild(el('b','',a+': '));p.appendChild(document.createTextNode(b));c.appendChild(p)}
   c.appendChild(btn('Фаҳмидам',back,'first'))}
 function about(){const s=screen_('dim'),c=el('div','card');s.appendChild(c);c.appendChild(el('h2','','Дар бораи мо'));
-  for(const [a,b] of [['Офаранда','Ҷасурбек. Ғоя, сюжет ва роҳбарии бозӣ аз ӯст. Бозӣ бо ёрии Claude сохта мешавад.'],['Дар бораи бозӣ','саёҳати пикселӣ дар бораи некӣ, сабр ва ҳамроҳӣ.'],['Сюжет','Ҷӯйи деҳа хушк шуд. Ёвар бо мушаки зиракаш аз паи маҷрои холӣ ба роҳ мебарояд, то бифаҳмад, ки обро чӣ бастааст.'],['Ҳолат','Эпизоди якум пурра шуд: роҳ ба сарчашма ва «Нигаҳбони хоб» — тӯфон, деви кӯҳ, тӯғони пир ва бозгашт ба хона. Эпизоди дуюм дар роҳ аст.']]){const p=el('p');p.appendChild(el('b','',a+': '));p.appendChild(document.createTextNode(b));c.appendChild(p)}
-  c.appendChild(btn('Бозгашт',menu,'first'))}
+  for(const [a,b] of [['Офаранда','Ҷасурбек. Ғоя, сюжет ва роҳбарии бозӣ аз ӯст. Бозӣ бо ёрии Claude сохта мешавад.'],['Дар бораи бозӣ','саёҳати пикселӣ дар бораи некӣ, сабр ва ҳамроҳӣ.'],['Сюжет','Ҷӯйи деҳа хушк шуд. Ёвар бо мушаки зиракаш аз паи маҷрои холӣ ба роҳ мебарояд, то бифаҳмад, ки обро чӣ бастааст.'],['Ҳолат','Эпизоди якум пурра шуд: роҳ ба сарчашма ва «Нигаҳбони хоб» — тӯфон, деви кӯҳ, тӯғони пир ва бозгашт ба хона. Эпизоди дуюм дар роҳ аст.']]){const p=el('p');p.appendChild(el('b','',T(a)+': '));p.appendChild(document.createTextNode(T(b)));c.appendChild(p)}
+  const r=el('div','row');c.appendChild(r);r.appendChild(btn(UI('legal'),legal,'plain'));r.appendChild(btn('Бозгашт',menu,'first'))}
+function legal(){const s=screen_('dim'),c=el('div','card');s.appendChild(c);c.appendChild(el('h2','',UI('legal')));
+  for(const [a,b] of LT().legal){const p=el('p');const h=el('b');h.textContent=a+'. ';p.appendChild(h);p.appendChild(document.createTextNode(b));c.appendChild(p)}
+  c.appendChild(btn('Бозгашт',about,'first'))}
 /* ---------- playing ---------- */
 const GEAR='<svg viewBox="0 0 24 24"><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.6.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.9v-3.4L4.600 10l.7-1.600L3.800 6.200l2.4-2.400 2.2 1.500 1.400-.700zM12 8.600a3.400 3.400 0 100 6.8 3.400 3.400 0 000-6.800z"/></svg>';
-function hud(){ui.innerHTML='';const g=el('button');g.id='gear';g.setAttribute('aria-label','Танзимот');g.innerHTML=GEAR;
+function hud(){ui.innerHTML='';const g=el('button');g.id='gear';g.setAttribute('aria-label',T('Танзимот'));g.innerHTML=GEAR;
   g.onclick=()=>{Snd.play('page',.5);paused=true;In.drop();letGo();Snd.quiet();settings(resume,true)};ui.appendChild(g)}
 function letGo(){if(grab){const o=grab.o;grab=null;if(o.sol)o.sol.off=false;o.drop&&o.drop(o)}if(Z&&Z.holding){const o=Z.holding.o;Z.holding=null;o.end&&o.end(o)}}
 function resume(){paused=false;In.drop();hud()}
@@ -87,9 +91,9 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{if(!Snd.ctx)return;if(document.hidden){Snd.ctx.suspend();if(state==='game'&&G.slot)persist()}else{Snd.ctx.resume();last=performance.now()}});
 addEventListener('pagehide',()=>{if(G.slot)persist()});
-(async()=>{Save.init();Object.assign(Snd.vol,Save.data.set);
+(async()=>{Save.init();setLang(Save.data.set.lang||'tg');Object.assign(Snd.vol,Save.data.set);
   await loadAll(p=>{const i=$('#bar i');if(i)i.style.width=(p*100)+'%'});
-  Promise.resolve(Save.ready).then(()=>Object.assign(Snd.vol,Save.data.set));
-  if(window.claude&&window.claude.use){const t=$('#load');if(t)t.firstChild.textContent='Бозии ту кушода мешавад…';await Promise.race([Save.ready,new Promise(r=>setTimeout(r,7000))]);Object.assign(Snd.vol,Save.data.set)}
+  Promise.resolve(Save.ready).then(()=>{Object.assign(Snd.vol,Save.data.set);setLang(Save.data.set.lang||'tg');if(state==='menu')menu()});
+  if(window.claude&&window.claude.use){const t=$('#load');if(t)t.firstChild.textContent=T('Бозии ту кушода мешавад…');await Promise.race([Save.ready,new Promise(r=>setTimeout(r,7000))]);Object.assign(Snd.vol,Save.data.set)}
   In.init(cv,mapPt);
   menu();requestAnimationFrame(frame)})();

@@ -1,0 +1,375 @@
+0|Hali juda uzoq…|Ещё очень далеко…
+1|Bosing — olib oling|Нажми — подними
+2|Yog‘ochni xarsang yoniga qadar itaring|Подтолкни бревно к валуну
+3|Barmog‘ingizni bosib turing va suring|Зажми палец и тяни
+4|Qo‘rqma, qushchaginam. Uyang tepada.|Не бойся, малыш. Твоё гнёздышко наверху.
+5|Bosing|Нажми
+6|Chiv-chiv! Chiv!|Чирик-чирик! Чирик!
+7|Onasi quvondi. Yaxshilik hech qachon yo‘qolmaydi.|Мама-птица обрадовалась. Добро никогда не пропадает.
+8|Tepaga suring — daraxtga chiqing|Смахни вверх — взберись на дерево
+9|Miyov!|Мяу!
+10|Ketdik, do‘stim. Ariq nega qurib qolganini bilishimiz kerak.|Пойдём, друг. Нужно узнать, почему пересох ручей.
+11|Bobo aytdi: «Quruq o‘zan bo‘ylab yuqoriga yur».|Дедушка сказал: «Иди вверх по сухому руслу».
+12|Xarsang baland… Qo‘lim yetmaydi.|Валун высокий… Мне не достать.
+13|Miyov.|Мяу.
+14|Anavi yiqilgan tanani ko‘ryapsanmi? Ish beradi.|Видишь то упавшее бревно? Пригодится.
+15|Kimning ovozi bu? Uyadan jo‘ja tushib ketibdi.|Чей это голосок? Из гнезда выпал птенец.
+16|Barmog‘ingizni ekranning chap tomoniga qo‘yib suring|Положи палец слева на экран и тяни
+17|Uzoqroq surilsa — yuguradi|Тяни дальше — побежит
+18|Tepaga suring — sakrang|Смахни вверх — прыгай
+19|Tepaga suring — chiqing|Смахни вверх — взбирайся
+20|Toshdan toshga sakrang|Прыгай с камня на камень
+21|Mushuk tanaga qarayapti.|Кот смотрит на бревно.
+22|Mushuk daraxt shoxiga qarayapti.|Кот смотрит на ветку дерева.
+23|Ko‘prik tayyor!|Мост готов!
+24|Taxtani jarlik ustigacha itaring|Подтолкни доску к краю обрыва
+25|Bosib turing va suring|Зажми и тяни
+26|Tepaga suring — narvondan chiqing|Смахни вверх — поднимись по лестнице
+27|Barakalla! Sensiz men bu yerda qolib ketardim.|Молодец! Без тебя я бы тут застрял.
+28|Ehtiyot bo‘l! Avval soyaga qara.|Осторожно! Сначала следи за тенью.
+29|Quruq o‘zan darraga kirib ketadi.|Сухое русло уходит в ущелье.
+30|Qanday chuqur jar! Sakrab o‘tib bo‘lmaydi.|Какая глубокая пропасть! Не перепрыгнуть.
+31|Bu devor men uchun baland…|Эта стена мне высока…
+32|Miyov! Miyov!|Мяу! Мяу!
+33|Toshlar qulayapti. Shoshmayin — soyalari oldindan ko‘rinadi.|Камни падают. Не буду спешить — их тени видны заранее.
+34|Pastga suring — engashing|Смахни вниз — пригнись
+35|Ko‘priksiz bo‘lmaydi.|Без моста не пройти.
+36|Mushukni bosing|Нажми на кота
+37|Voy, o‘g‘lim! Aravam loyga botib qoldi. Eshak yolg‘iz torta olmayapti.|Ох, сынок! Моя арба застряла в грязи. Ослик один не вытянет.
+38|Yordam berasanmi?|Поможешь?
+39|«Albatta, yordam beraman»|«Конечно, помогу»
+40|«Kechiring, shoshib turibman»|«Простите, я спешу»
+41|Avval g‘ildirak tagiga shox qo‘yamiz, toki sirpanmasin.|Сначала подложим ветки под колесо, чтобы не скользило.
+42|Mayli… Yo‘ling ravon bo‘lsin.|Ну ладно… Счастливого пути.
+43|Qaytib keldim. Keling, yordam beraman.|Я вернулся. Давайте помогу.
+44|Mening yaxshi duoyim sen bilan.|Моё доброе благословение с тобой.
+45|Bosing — yordam bering|Нажми — помоги
+46|Yana bir bog‘ kerak.|Нужна ещё одна охапка.
+47|Yana bir bog‘ kerak. Mushuk, sen biror narsa ko‘ryapsanmi?|Нужна ещё одна охапка. Кот, ты что-нибудь видишь?
+48|Tayyor! Endi orqadan turtamiz.|Готово! Теперь толкаем сзади.
+49|G‘ildirak tagiga qo‘ying|Подложи под колесо
+50|Orqadan itaring|Толкай сзади
+51|Barakalla! Sen bekor kelmading.|Молодец! Ты пришёл не зря.
+52|Mana bu mustahkam arqon bilan issiq nonni ol. Yo‘lda kerak bo‘ladi.|Возьми этот крепкий канат и тёплую лепёшку. В дороге пригодятся.
+53|Siz arqon oldingiz.|Ты получил канат.
+54|Rahmat, xolajon!|Спасибо, тётушка!
+55|Shirin o‘rik!|Сладкий урюк!
+56|Daraxtni bosing|Нажми на дерево
+57|Keng dasht. Va u yerda kimdir yordam so‘rayapti.|Широкая степь. А там кто-то просит помощи.
+58|Barmog‘ingizni ketma-ket chapga-o‘ngga suring|Быстро води пальцем влево-вправо
+59|Xolaning aravasi hali loyda…|Арба тётушки всё ещё в грязи…
+60|Juda aqlli! Buta ortida shox bor ekan.|Умница! За кустом оказались ветки.
+61|Yo‘l faqat suv bilan. U oqim bizni olib boradi.|Путь только по воде. Течение нас понесёт.
+62|Barmog‘imni tepaga yoki pastga suraman — oqim buriladi.|Двигаю палец вверх или вниз — течение поворачивает.
+63|Miyoov…|Мяууу…
+64|Yana urinamiz. Toshni oldindan ko‘r!|Попробуем ещё. Смотри на камень заранее!
+65|Yetib keldik! Olma ham ko‘p yig‘ildi.|Добрались! И яблок набралось много.
+66|Yetib keldik! Mushuk, ho‘l bo‘lmadingmi?|Добрались! Кот, ты не промок?
+67|Pf-f…|Пф-ф…
+68|Ehtiyot bo‘l! Oqim toshga urildi.|Осторожно! Течение ударило о камень.
+69|Oqim bo‘shashyapti — yana bitta zarba kifoya!|Течение слабеет — хватит ещё одного удара!
+70|Sharshara oldida tepaga suring!|У водопада смахни вверх!
+71|Hozir — tepaga suring!|Сейчас — смахни вверх!
+72|Tepaga yoki pastga suring — oqimni burang|Вверх или вниз — поворачивай течение
+73|O‘tin: |Дрова: 
+74| / 3| из 3
+75|O‘tin yetarli. Gulxan o‘rniga!|Дров хватит. К кострищу!
+76|O‘tinni oling|Подбери дрова
+77|Gulxan yoqamiz|Разведём костёр
+78|Olov yondi! Endi qorin haqida o‘ylaymiz.|Огонь разгорелся! Теперь подумаем о еде.
+79|Baliq tuting|Лови рыбу
+80|Bittasi bo‘ldi! Yana bittasi kerak.|Одна есть! Нужна ещё одна.
+81|Ikki baliq! Olov tomon.|Две рыбы! К огню.
+82|Baliqni pishiring|Запеки рыбу
+83|Hozircha bundan totliroq taom bo‘lmagan.|Ничего вкуснее этого ещё не было.
+84|Tulki bolasi… Och ko‘rinadi.|Лисёнок… Выглядит голодным.
+85|Nima qilay?|Что делать?
+86|«Kel, baliqning yarmi seniki»|«Иди сюда, половина рыбы твоя»
+87|«Bu faqat o‘zimga yetadi»|«Этого хватит только мне»
+88|Ye. Sening nasibang ham berilgan.|Ешь. Твоя доля тоже есть.
+89|…U boshini egib ketdi.|…Он опустил голову и ушёл.
+90|Mrrr…|Мрррр…
+91|Yulduzlarga qara. Bobo aytardi: ular yo‘lni ko‘rsatadi.|Посмотри на звёзды. Дедушка говорил: они указывают путь.
+92|Yetti og‘ayni! Demak, shimol u tomonda — ariq ham o‘sha tomondan keladi.|Семь братьев! Значит, север там — и ручей течёт оттуда.
+93|Xayrli tun, mushuk.|Спокойной ночи, кот.
+94|Erta! Pufak cho‘kkuncha kut.|Рано! Подожди, пока поплавок нырнёт.
+95|Hali xom.|Ещё сыро.
+96|Biroz kuyib ketdi! Yana urin.|Немного подгорело! Попробуй ещё.
+97|Quyosh botdi. Tunni shu yerda o‘tkazamiz.|Солнце село. Ночь проведём здесь.
+98|Avval quruq o‘tin kerak.|Сначала нужны сухие дрова.
+99|Qochib ketdi! Yana kutamiz.|Сорвалась! Подождём ещё.
+100|Hozir bosing!|Жми сейчас!
+101|Tez-tez chapga-o‘ngga ishqalang|Быстро три влево-вправо
+102|Barmog‘ingizni bosib turing; tilla rang bo‘ldi — torting|Держи палец; стало золотым — тяни
+103|Qorong‘ida yurish xavfli.|В темноте ходить опасно.
+104|Yulduzlarni birma-bir bosing|Нажимай на звёзды по одной
+105|Toshni oling|Возьми камень
+106|Bu yerga sig‘maydi. Shakliga qara.|Сюда не подходит. Смотри на форму.
+107|Mos joy oldida bosing|Нажми у места такой же формы
+108|Yo‘l bir toshdan boshlanadi, o‘g‘lim.|Дорога начинается с одного камня, сынок.
+109|Boshqalarga qoldirilgan ko‘prik sendan keyin ham xizmat qiladi.|Мост, оставленный другим, служит и после тебя.
+110|Rahmat, buyuk usta!|Спасибо, великий мастер!
+111|Devor baland. Kel, kaftimga o‘tir.|Стена высока. Садись на мою ладонь.
+112|Yo‘limda kim qadam tashlayapti?|Кто ступает на моём пути?
+113|Men Yovarman. Qishlog‘imning yo‘qolgan suvini izlab ketyapman.|Я Ёвар. Ищу пропавшую воду моей деревни.
+114|Ko‘prigim buzildi. Uch tosh har biri o‘z joyiga o‘tirishi kerak.|Мой мост сломан. Три камня должны встать каждый на своё место.
+115|Ko‘prik yo‘q. Avval toshlarni joy-joyiga qo‘y.|Моста нет. Сначала расставь камни по местам.
+116|Qush: bu tosh sirpanyapti!|Птица: этот камень скользит!
+117|Devning uyqusi|Сон великана
+118|U uyg‘ondi! Sekin, yugurmasdan.|Он проснулся! Тихо, не бегите.
+119|Tumanli botqoq… Toshlarni ehtiyotkorlik bilan tanlaymiz.|Туманное болото… Выбираем камни осторожно.
+120|Hss! Tikanli maxluq uxlayapti.|Тсс! Колючее существо спит.
+121|Sekin o‘tishimiz kerak. Yugurib bo‘lmaydi.|Нужно идти тихо. Бежать нельзя.
+122|Tosh cho‘kdi! Unda hech narsa yo‘q.|Камень утонул! Под ним ничего нет.
+123|Mushukni bosing!|Нажми на кота!
+124|Tinchlantirding… Mehribonlik hatto tikanni ham yumshatadi.|Ты его успокоил… Доброта смягчает даже колючки.
+125|Nima ekanki, qancha bersang, kamaymaydi?|Что это: сколько ни отдавай — не убывает?
+126|Tilla|Золото
+127|Ilm|Знание
+128|Non|Хлеб
+129|To‘g‘ri! Bilimni ulashsang — ko‘payadi.|Верно! Поделишься знанием — оно умножится.
+130|O‘zing ekkan daraxt mevasi kimga yetadi?|Кому достанутся плоды дерева, что ты посадил?
+131|Faqat o‘zingga|Только тебе
+132|Hech kimga|Никому
+133|Har bir yo‘lovchiga|Каждому путнику
+134|To‘g‘ri! Ularning har bir luqmasi sen uchun yaxshilik bo‘lib qoladi.|Верно! Каждый их кусок останется для тебя добром.
+135|Haqiqiy polvon kim?|Кто настоящий богатырь?
+136|G‘azab paytida o‘zini tutib turgan kishi|Тот, кто в гневе владеет собой
+137|Hammani yiqitadigan kishi|Тот, кто всех повалит
+138|Baland qichqiradigan kishi|Тот, кто громче кричит
+139|To‘g‘ri! Katta kuch sokin yurakda.|Верно! Большая сила — в спокойном сердце.
+140|Men daraxtshoʻyman. Suv yo‘qligidan barglarimga chang qo‘ngan.|Я страж деревьев. На мои листья осела пыль, ведь воды нет.
+141|O‘tishdan oldin mening uch savolimga javob ber.|Прежде чем пройти, ответь на три моих вопроса.
+142|Yo‘q… Shoshma. Yana o‘ylab ko‘r.|Нет… Не спеши. Подумай ещё.
+143|Yo‘l ochiq. Lekin… mana bu uch changli ko‘chatni ko‘ryapsanmi?|Путь открыт. Но… видишь эти три запылённых саженца?
+144|Ho‘-o‘… Nafas olish yengillashdi.|Ух-х… Дышать стало легче.
+145|Mana bu nam bargni ol. Suv ostida nafasingni uzaytiradi.|Возьми этот влажный лист. Под водой он продлит твоё дыхание.
+146|Rahmat!|Спасибо!
+147|Bu jim chakalakzor… Go‘yo kimdir bizni kuzatayotgandek.|Эта тихая чаща… Будто кто-то за нами наблюдает.
+148|Chapga-o‘ngga suring — bargni yuving|Води влево-вправо — отмой лист
+149|Ko‘chatlar hali changli…|Саженцы всё ещё в пыли…
+150|Sen meni o‘tkazding, men seni. Hamrohlik shu.|Ты провёл меня, я тебя. Вот что такое спутничество.
+151|Dastakni bosib turing|Держи рукоять
+152|Uf… Yo‘l ochildi.|Уф… Путь открылся.
+153|Tosh oling|Возьми камень
+154|Bu o‘sha tulki bolasi! Orqamizdan kelibdi.|Это тот самый лисёнок! Пришёл за нами.
+155|Bir luqma non berdim — bir yo‘l ochildi.|Отдал кусок хлеба — открылась дорога.
+156|Men zulmat chiroqchisiman. Yorug‘lik istaysanmi?|Я хранитель светильника во тьме. Хочешь света?
+157|Kim uchun yoritay?|Для кого светить?
+158|«Yo‘lni yorit, boshqalar ham ko‘rsin»|«Освети дорогу, чтобы и другие видели»
+159|«Faqat o‘z oyog‘im ostini yorit»|«Освети лишь под моими ногами»
+160|Yo‘lovchi uchun qoldirilgan chiroq seni ham yoritadi.|Светильник, оставленный для путника, освещает и тебя.
+161|Mayli. Senga kichik yorug‘lik.|Хорошо. Тебе маленький свет.
+162|Unday emas. Yana tingla.|Не так. Послушай ещё.
+163|Billurlar kuylayapti… Shu tartibda bossam, eshik ochilarmikan.|Кристаллы поют… Если нажму в том же порядке, может, дверь откроется.
+164|Panjara… va yerda bosim toshi. Mening og‘irligim shu yerda qolsa, kim o‘tadi?|Решётка… и на земле нажимная плита. Если мой вес останется здесь, кто пройдёт?
+165|Yo‘l tosh bilan to‘silgan.|Путь завален камнем.
+166|Billurlarni qo‘shiq tartibida bosing|Нажимай на кристаллы в порядке мелодии
+167|O‘ting, mushuk ushlab turguncha|Проходи, пока кот держит
+168|Tepaga suring|Смахни вверх
+169|Barakalla, o‘sha yerda tur!|Молодец, стой там!
+170|Mushuk panjarani ushlab turibdi.|Кот придерживает решётку.
+171|O‘tkir tosh! Ish beradi.|Острый камень! Пригодится.
+172|O‘tkir toshni oling|Возьми острый камень
+173|Yo‘l ko‘l tagidan o‘tadi.|Путь идёт под озером.
+174|Nam barg men bilan. Nafasim uzoqroqqa yetadi.|Влажный лист со мной. Дыхания хватит надольше.
+175|Miyov!?|Мяу!?
+176|Qo‘rqma, sen ham yaxshi suzuvchisan.|Не бойся, ты тоже хорошо плаваешь.
+177|Uh-h… Yuz yildan beri bu to‘r va bu xarsang meni ushlab turibdi.|Ух-х… Сто лет эта сеть и этот валун держат меня.
+178|Sabr qil. Men yordam beraman.|Потерпи. Я помогу.
+179|Xolajonning arqoni! Xarsangga bog‘layman.|Канат тётушки! Привяжу к валуну.
+180|Xarsang yumalab ketdi!|Валун покатился!
+181|Ozod bo‘ldim! Sening yaxshiliging chuqur suvda ham yo‘qolmadi.|Я свободен! Твоё добро не пропало даже в глубокой воде.
+182|Buni yuz yil saqladim: chashmaning tosh charxi.|Сто лет берёг это: каменное колесо родника.
+183|Orqamga o‘tir. Seni olib chiqaman.|Садись мне на спину. Я тебя вынесу.
+184|Xayr, daryo choli!|Прощай, старик речной!
+185|Tugun qattiq. O‘tkir tosh kerak.|Узел тугой. Нужен острый камень.
+186|Nafas tugadi! Pufakchalardan yoki suv yuzidan nafas ol.|Дыхание кончилось! Дыши из пузырьков или у поверхности.
+187|Barmog‘ingizni istalgan tomonga suring — suzing.|Води пальцем в любую сторону — плыви.
+188|Istalgan tomonga suring — suzing|Води в любую сторону — плыви
+189|Arqonni bog‘lang|Привяжи канат
+190|Chapga-o‘ngga suring — xarsangni qimirlating|Влево-вправо — раскачай валун
+191|O‘tkir tosh u tomonda|Острый камень там
+192|Tugunni kesing|Перережь узел
+193|Havo kam qoldi! Pufakchalarga yaqinlash.|Воздуха мало! Подплыви к пузырькам.
+194|Mana! Kichik chashma toshlar ostidan ko‘rindi.|Вот! Из-под камней показался маленький родник.
+195|Lekin uning charxi o‘rni bo‘sh.|Но место его колеса пусто.
+196|Toshni chap tomonga suring|Подтолкни камень влево
+197|Bosib turing va chapga suring|Зажми и тяни влево
+198|Daryo cholining charxi aynan shu yerga mos ekan!|Колесо речного старика подошло именно сюда!
+199|Tosh charxni joyiga qo‘ying|Установи каменное колесо
+200|Suv! Suv keldi!|Вода! Вода пошла!
+201|Miyov-miyov!|Мяу-мяу!
+202|Bu faqat kichik chashma. Lekin o‘tgan har kimning chanqog‘ini bosadi.|Это всего лишь маленький родник. Но он утолит жажду каждому, кто пройдёт мимо.
+203|Bobo aytardi: suv bo‘yida ko‘chat ek.|Дедушка говорил: сажай саженец у воды.
+204|Chuqurcha tayyor. Endi suv bering.|Ямка готова. Теперь полей.
+205|Bosib turing — ko‘chatga suv bering|Держи — поливай саженец
+206|Ular mening ismimni bilishmaydi…|Они не узнают моего имени…
+207|Kerak ham emas. Suv oqadi, daraxt o‘sadi — yaxshilik qoladi.|И не нужно. Вода течёт, дерево растёт — добро остаётся.
+208|Bu… tog‘ emas. U katta chashmaning aynan ustida uxlab yotibdi!|Это… не гора. Он спит прямо над большим родником!
+209|Fshsh!|Фшшш!
+210|Qo‘rqma. Hozirgacha uchratganlarimiz yaxshilik bilan yo‘l ochishdi. Ketdik.|Не бойся. Все, кого мы встретили, открывали путь добром. Пойдём.
+211|Safar davom etadi…|Путь продолжается…
+212|Joyi bobo|Ручей дедушки
+213|Bu yerda yer nam… Chashma yaqin!|Здесь земля сырая… Родник близко!
+214|Bu toshlar ostidan suv ovozi kelyapti.|Из-под этих камней доносится шум воды.
+215|Barmog‘ingizni aylantiring|Води пальцем по кругу
+216|Chapga-o‘ngga suring — yerni qazing|Влево-вправо — копай землю
+217|Avval ko‘chat ekay.|Сначала посажу саженец.
+218|Avval chashmani ochay.|Сначала открою родник.
+219|Ikkinchi qism|Вторая часть
+220|Uyqu qo‘riqchisi|Страж сна
+221|Bo‘ron turdi! Tog‘ devi uyg‘ondi.|Поднялась буря! Горный великан проснулся.
+222|Miyov…|Мяу…
+223|Uning oldiga yetishimiz kerak. U bilan gaplashaman.|Нужно дойти до него. Я с ним поговорю.
+224|KIM U YERDA?! HECH NARSA ESHITMAYAPMAN!|КТО ТАМ?! НИЧЕГО НЕ СЛЫШУ!
+225|U mening qichqirig‘imni eshitmayapti. Yaqinroq boramiz.|Он не слышит моего крика. Подойдём ближе.
+226|Toshlar tepadan dumalab kelyapti! Ustidan sakrayman.|Камни катятся сверху! Перепрыгну.
+227|Shamol uchiryapti! Engashing.|Ветер сносит! Пригнись.
+228|Shamol keldi! Pastga suring — engashing|Ветер! Смахни вниз — пригнись
+229|Shamol tinchidi. Tepaga suring — tikka turing|Ветер стих. Смахни вверх — встань
+230|Tosh yaqinlashganda tepaga suring.|Когда камень приблизится — смахни вверх.
+231|Tepaga suring — sakrang!|Смахни вверх — прыгай!
+232|Quruq tanani qulog‘idan torting|Вытащи сухой ствол из его уха
+233|Oh… Ovoz! Yuz yildan keyin yana ovoz eshityapman.|О… Голос! Через сто лет снова слышу голос.
+234|Salom, tog‘ bobo. Qishlog‘imiz chanqagan. Suvni siz to‘sibsizmi?|Здравствуй, горный дедушка. Наша деревня томится от жажды. Это вы перекрыли воду?
+235|Men suvni o‘g‘irlamadim, o‘g‘lim. Men uni ushlab turibman.|Я не крал воду, сынок. Я её удерживаю.
+236|Bir kechada tog‘ ag‘darildi. Ortida katta ko‘l to‘planib qoldi. Birdan to‘kilsa, qishloqlarni oqizib ketardi.|В одну ночь гора обрушилась. За ней скопилось большое озеро. Хлынь оно разом — смыло бы деревни.
+237|Demak, siz yelkangiz bilan selning oldini olibsiz-da?|Значит, вы своей спиной остановили сель?
+238|Kimdir kelib suvga yo‘l ochishini kutdim. Kutaverib uxlab qolibman.|Я ждал, что кто-нибудь придёт и откроет воде путь. Ждал, ждал — и уснул.
+239|Quruq tana qulog‘imga kirib qoldi. Kim qichqirsa, eshitmadim. U meni yomon deb o‘yladi.|Сухой ствол застрял в моём ухе. Кто ни кричал — я не слышал. Он счёл меня злым.
+240|Biz ham avval shunday o‘yladik. Bizni kechiring.|Мы тоже сначала так думали. Простите нас.
+241|Endi sen keldingmi. Nima qilasan?|Теперь пришёл ты. Что ты сделаешь?
+242|Sizni birdaniga bu yerdan turg‘azaman|Подниму вас отсюда разом
+243|Qadimiy darvozalarni birma-bir ochaman|Открою старые ворота одно за другим
+244|Qishloqqa qaytaman|Вернусь в деревню
+245|Unda sel birdan qishlog‘ingga yetadi. O‘ylab ko‘r.|Тогда сель разом дойдёт до твоей деревни. Подумай.
+246|Qishloq esa chanqoq qoladimi? Yana o‘ylab ko‘r.|А деревня останется без воды? Подумай ещё.
+247|Oqilona. Katta ish sabr bilan bo‘ladi. To‘g‘onga bor, ortimdan yur.|Мудро. Большое дело делается терпением. Иди к плотине, следуй за мной.
+248|Bu yo‘l… uning qo‘li! Biz tog‘ devning ustidan yuramiz.|Эта тропа… его рука! Мы идём по великану горы.
+249|U nafas olganda qotib turishim kerak.|Когда он дышит, мне нужно замереть.
+250|ESHITMAYAPMAN! KIM USTIMDAN YURYAPTI?|НЕ СЛЫШУ! КТО ХОДИТ ПО МНЕ?
+251|Mushuk nimanidir ko‘rdi… Qulog‘ida quruq daraxt tanasi qolib ketibdi!|Кот что-то увидел… В его ухе застрял сухой ствол!
+252|Barmog‘ingizni bosib turing — qotib qoling|Держи палец — замри
+253|Bosib turing! Yiqilasiz!|Держись! Упадёшь!
+254|Titroq paytida barmog‘ingizni bosib turing.|Во время дрожи держи палец.
+255|Avval u meni eshitishi kerak.|Сначала он должен меня услышать.
+256|Toshga yozib qo‘yilgan:|На камне высечено:
+257|«Avval chanqoqqa ber, keyin bog‘ga, keyin daryoga».|«Сначала дай жаждущему, потом саду, потом реке».
+258|Piyola — chanqoq. Daraxt — bog‘. To‘lqin — daryo.|Чаша — жаждущий. Дерево — сад. Волна — река.
+259|Tosh bitigini o‘qing|Прочитай надпись на камне
+260|Suv birdan kuch bilan keldi! Tosh bitigini o‘qing.|Вода хлынула разом! Прочитай надпись на камне.
+261|Birinchi ariq oqdi. Pastdagi har bir chanqoq ichadi.|Первый арык побежал. Каждый жаждущий внизу напьётся.
+262|Bog‘lar suv oldi. Lekin… yelkam charchadi. To‘g‘on titrayapti!|Сады напились. Но… спина устала. Плотина дрожит!
+263|Turdim! Yuz yillik yuk yelkamdan tushdi.|Я встал! Столетний груз упал с моей спины.
+264|Suv sekin oqadi. Hech kim zarar ko‘rmadi.|Вода течёт медленно. Никто не пострадал.
+265|Yolg‘iz qo‘riqchi charchaydi. Sen yolg‘iz kelmading — yaxshiliklaring sen bilan kelishdi.|Одинокий страж устаёт. Ты пришёл не один — твои добрые дела пришли с тобой.
+266|Bor. Suv sendan oldin uyingga yo‘l topadi.|Иди. Вода найдёт дорогу к твоему дому раньше тебя.
+267|Miyov!!!|Мяу!!!
+268|Devor yorilsa, hammasi buziladi! Yordam bering!|Если стена треснет, всё рухнет! Помогите!
+269|Boshqalarga ko‘prik qoldirgan kishi yolg‘iz qolmaydi.|Кто оставил мост другим, не останется один.
+270|Sen novdamni tikandan qutqarding. Mana, ildizlarim!|Ты освободил мой побег от шипов. Вот мои корни!
+271|Toshbaqa ham keldi! U yoriqni to‘sadi.|И черепаха пришла! Она закроет трещину.
+272|Hatto o‘sha jo‘ja ham galasi bilan kelibdi…|Даже тот птенец пришёл со своей стаей…
+273|Devor to‘xtadi. Qilgan yaxshiligim o‘zimga qaytdi.|Стена выстояла. Добро, что я сделал, вернулось ко мне.
+274|Loy tozalandi.|Грязь убрана.
+275|Chapga-o‘ngga suring — loyni tozalang|Влево-вправо — очисти грязь
+276|Tepaga suring — darvozani ko‘taring|Смахни вверх — подними ворота
+277|Mix baland. Qo‘lim yetmaydi.|Гвоздь высоко. Мне не достать.
+278|Bosib turing — yog‘ochni tepaga torting|Держи — тяни бревно вверх
+279|Mixni sug‘urdi! Barakalla, yordamchim.|Он вытащил гвоздь! Молодец, мой помощник.
+280|Uch qadimiy darvoza. Usta toshiga tartibni yozib qo‘ygan.|Трое старых ворот. Мастер высек на камне порядок.
+281|Avval uchala darvozani ochaman.|Сначала открою все трое ворот.
+282|Toshni ariq yo‘lidan nari suring|Оттолкни камень с пути арыка
+283|Daraxtim! Ikki yildan beri gullamagan edi. Rahmat, bolam.|Моё дерево! Два года не цвело. Спасибо, дитя.
+284|Ariq sizning bog‘ingiz yonidan o‘tadi. Faqat bitta tosh yo‘lini to‘sib turgan edi.|Арык пройдёт мимо вашего сада. Лишь один камень загораживал ему путь.
+285|Yaxshiliklar daftari|Книга добрых дел
+286|Birinchi qism yakunlandi|Первая часть завершена
+287|Ikkinchi epizod: «Sukunat shahri maktubi» — tez orada|Второй эпизод: «Письмо безмолвного города» — скоро
+288|Yovar… O‘g‘lim! Ertalab suv ovozini eshitib bildim: kelyapsan.|Ёвар… Сынок! Утром услышал шум воды и понял: ты идёшь.
+289|Bobojon, chashmani topdim. Qo‘riqchisi yomon emas ekan — yolg‘iz qolgan edi xolos.|Дедушка, я нашёл родник. Страж оказался не злым — он просто остался один.
+290|Ko‘p kishini faqat uning so‘zi eshitilmagani uchun yomon deb o‘ylashadi.|Многих считают злыми лишь потому, что их не услышали.
+291|Yo‘lda yordam bergan kishilarim ham meni yolg‘iz tashlamadi.|И те, кому я помог в пути, не оставили меня одного.
+292|Umrimiz qisqa, o‘g‘lim. Sen ochgan suv sen bilan mendan keyin ham oqaveradi.|Наш век короток, сынок. Вода, что ты открыл, будет течь и после нас с тобой.
+293|Kecha bir yo‘lovchi xat olib keldi. Uzoq bir shaharda… hamma jim bo‘lib qolgan.|Вчера путник принёс письмо. В одном далёком городе… все замолчали.
+294|Miyov?|Мяу?
+295|Ertaga bu haqda gaplashamiz, bobojon. Bugun sizning yoningizda o‘tiraman.|Завтра об этом поговорим, дедушка. Сегодня посижу с вами.
+296|Qishlog‘im! Suv orqamdan… yo‘q, mendan oldin ketyapti.|Моя деревня! Вода идёт за мной… нет, впереди меня.
+297|Sen mening aravamni loydan chiqarding. Bugun eshagim sening ariqingdan suv ichdi!|Ты вытащил мою арбу из грязи. Сегодня мой ослик напился из твоего ручья!
+298|Suv keldi! Eshak ko‘p kundan keyin to‘yib suv ichdi.|Вода пришла! Ослик впервые за много дней напился вдоволь.
+299|Suv! Suv! Akajon, qarang, qanday sovuq!|Вода! Вода! Брат, смотри, какая холодная!
+300|Hammaga suv yetdi, mening bog‘imga emas…|Всем воды хватило, а моему саду — нет…
+301|Qaysi yo‘ldan ketganini ko‘ray-chi.|Посмотрим, каким путём она пошла.
+302|O‘sha cholning bog‘i chanqab qoldi.|Сад того старика остался без воды.
+303|Jo‘jani uyasiga qaytardingiz|Ты вернул птенца в гнездо
+304|Ayolning aravasini loydan chiqardingiz|Ты вытащил арбу женщины из грязи
+305|Burdingizni och tulki bola bilan bo‘lishdingiz|Ты поделился куском с голодным лисёнком
+306|Tog‘lik usta bilan odamlar uchun ko‘prik qo‘ydingiz|Ты вместе с горным мастером оставил людям мост
+307|Botqoq maxluqini og‘riqdan xalos qildingiz|Ты избавил болотное существо от боли
+308|Keksa daraxtga yordam berdingiz|Ты помог старому дереву
+309|Toshbaqani bandidan ozod qildingiz|Ты освободил черепаху из плена
+310|Chashma bo‘yida ko‘chat ekdingiz|Ты посадил саженец у родника
+311|Qo‘riqchining gapini eshitdingiz va uni ham eshittirdingiz|Ты выслушал стража и дал ему быть услышанным
+312|Sabr bilan ko‘l suvini ochdingiz|Ты терпеливо открыл воду озера
+313|Cholning bog‘iga suv yetkazdingiz|Ты довёл воду до сада старика
+314|O‘yinni davom ettirish|Продолжить игру
+315|Yangi o‘yin|Новая игра
+316|Sozlamalar|Настройки
+317|Biz haqimizda|О нас
+318|Yangi boshlandi|Только начата
+319|O‘yin vaqti: |Время игры: 
+320| daqiqa| мин.
+321|Saqlash o‘rinlari|Слоты сохранения
+322|Birinchi o‘rin|Первый слот
+323|Ikkinchi o‘rin|Второй слот
+324|Uchinchi o‘rin|Третий слот
+325|Bo‘sh|Пусто
+326|Boshlash|Начать
+327| · Oxirigacha o‘tildi| · Пройдена до конца
+328| · Davomi keldi!| · Вышло продолжение!
+329|Yana |Будет удалено через 
+330| kundan keyin o‘chiriladi. Shu vaqtgacha o‘ynash mumkin.| дн. До этого времени играть можно.
+331|Davom etish|Продолжить
+332|Qaytarish|Восстановить
+333|O‘chirish|Удалить
+334|Orqaga|Назад
+335|Siz bu o‘yinni allaqachon o‘ynagansiz.|Ты уже играл в эту игру.
+336|Hozir o‘chirib bo‘lmaydi. Tasdiqlasangiz, taxminan 10 kundan keyin o‘chiriladi. Shu kungacha o‘ynashingiz yoki qaytarishingiz mumkin.|Сейчас удалить нельзя. Если подтвердишь, примерно через 10 дней сохранение будет удалено. До тех пор его можно продолжать или восстановить.
+337|Yo‘q, saqlab qolish|Нет, оставить
+338|10 kundan keyin o‘chirilsin|Удалить через 10 дней
+339|Tabiat ovozi|Звуки природы
+340|Qadam va jonzotlar ovozi|Шаги и голоса существ
+341|Musiqa|Музыка
+342|Bu nusxada musiqa hali yo‘q — faqat tabiat ovozi.|В этой версии музыки пока нет — только звуки природы.
+343|Boshqaruv|Управление
+344|Menyuga chiqish|Выйти в меню
+345|Hozircha bo‘sh. Yo‘lda kimga yordam bersangiz, shu yerga yoziladi.|Пока пусто. Кому поможешь в пути — здесь запишется.
+346|Qotib qolish|Замереть
+347|yer titraganda barmog‘ingizni qimirlatmay bosib turing.|когда земля дрожит, держи палец неподвижно.
+348|Yurish|Ходьба
+349|barmog‘ingizni ekranga qo‘yib, chapga yoki o‘ngga suring. Uzoqroq surilsa — yuguradi.|положи палец на экран и води влево или вправо. Дальше — побежит.
+350|Sakrash va chiqish|Прыжки и лазание
+351|tepaga suring. Chuqurlik, xarsang yoki narvon oldida o‘zi to‘g‘ri sakraydi.|смахни вверх. У ямы, валуна или лестницы герой сам прыгает как надо.
+352|Engashish|Пригнуться
+353|pastga suring.|смахни вниз.
+354|Itarish va tortish|Толкать и тянуть
+355|narsa oldida barmog‘ingizni bosib turing, so‘ng chapga yoki o‘ngga suring.|зажми палец у предмета, затем води влево или вправо.
+356|Olish va ishlatish|Брать и использовать
+357|qisqa bosing.|коротко нажми.
+358|Mushuk yordami|Помощь кота
+359|mushukni bosing.|нажми на кота.
+360|Maxsus harakatlar|Особые движения
+361|ishqalash (chapga-o‘ngga), aylantirish, bosib turish — kerakli paytda qo‘l ko‘rsatiladi.|тереть (влево-вправо), водить по кругу, удерживать — в нужный момент появится подсказка.
+362|Suzish|Плавание
+363|barmog‘ingizni istalgan tomonga suring.|води пальцем в любую сторону.
+364|Tushundim|Понятно
+365|Yaratuvchi|Создатель
+366|Jasurbek. O‘yinning g‘oyasi, syujeti va boshqaruvi unga tegishli. O‘yin Claude yordamida yaratilmoqda.|Жасурбек. Идея, сюжет и руководство игрой принадлежат ему. Игра создаётся при помощи Claude.
+367|O‘yin haqida|Об игре
+368|yaxshilik, sabr va hamrohlik haqidagi piksel sarguzasht.|пиксельное приключение о добре, терпении и дружбе.
+369|Syujet|Сюжет
+370|Qishloq ariqi qurib qoldi. Yovar aqlli mushugi bilan quruq o‘zan bo‘ylab yo‘lga chiqadi — suvni nima to‘sganini bilish uchun.|Деревенский ручей пересох. Ёвар со своим умным котом отправляется вдоль пустого русла — выяснить, что остановило воду.
+371|Holati|Состояние
+372|Birinchi epizod to‘liq: chashmaga yo‘l va «Uyqu qo‘riqchisi» — bo‘ron, tog‘ devi, keksa to‘g‘on va uyga qaytish. Ikkinchi epizod yo‘lda.|Первый эпизод готов полностью: путь к роднику и «Страж сна» — буря, горный великан, старая плотина и возвращение домой. Второй эпизод в пути.
+373|O‘tkazib yuborish|Пропустить
+374|O‘yiningiz ochilmoqda…|Твоя игра открывается…

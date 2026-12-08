@@ -124,9 +124,9 @@ function updateCat(dt){
 }
 function catHop2(x,y){Cat.arc={x0:Cat.x,y0:Cat.y,x1:x,y1:y,h:26+Math.abs(Cat.y-y)*.25,t:0,dur:.5,res:null}}
 /* ---------- speech ---------- */
-function say(who,text,voice='v_yovar'){return new Promise(res=>{P.crouch=false;dlg={who,text,voice,t:0,n:0,res,opts:null};Snd.play('page',.4)})}
-function ask(who,text,opts,voice='v_giant'){return new Promise(res=>{dlg={who,text,voice,t:0,n:0,res,opts,rects:[]};Snd.play('page',.4)})}
-function think(text){banner={text,t:0,dur:2.6,head:true}}
+function say(who,text,voice='v_yovar'){text=T(text);return new Promise(res=>{P.crouch=false;dlg={who,text,voice,t:0,n:0,res,opts:null};Snd.play('page',.4)})}
+function ask(who,text,opts,voice='v_giant'){text=T(text);opts=opts.map(T);return new Promise(res=>{dlg={who,text,voice,t:0,n:0,res,opts,rects:[]};Snd.play('page',.4)})}
+function think(text){text=T(text);banner={text,t:0,dur:2.6,head:true}}
 const me=()=>({x:P.x,y:P.y-86}), cat_=()=>({x:Cat.x,y:Cat.y-48});
 function wrap(text,max){const out=[];for(const part of text.split('\n')){let l='';for(const w of part.split(' ')){const t=l?l+' '+w:w;if(cx.measureText(t).width>max&&l){out.push(l);l=w}else l=t}out.push(l)}return out}
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}

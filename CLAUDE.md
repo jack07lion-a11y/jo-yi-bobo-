@@ -35,6 +35,12 @@ and a clever ginger cat. The village stream dries up and Yovar sets out to find 
 - `ep1/fix_art.py` post-processes giant art from the pristine copies in `ep1/orig/`. Run it after every `export.py`.
 - `art/` shared drawing modules. `trailer/` trailer sources.
 
+## Languages (tg default, uz, ru)
+- Tajik strings in the code are the source text. `ep1/i18n/tr.txt` holds one `index|uz|ru` line per Tajik string, in order of first
+  appearance in `core/game/levels/levels2/ui.js` + `index.html`. After adding or changing any Tajik string, edit `tr.txt`
+  to match and run `python3 ep1/i18n/build_i18n.py` (writes `ep1/web/i18n.js`; it asserts the counts agree).
+- `T()` translates say/ask/think, DOM text and all canvas text. Language switch: settings (gear). Legal texts: `ep1/i18n/legal.json`.
+
 ## Commands
 ```sh
 pip install -r requirements.txt && python3 -m playwright install --with-deps chromium   # ffmpeg is also needed
