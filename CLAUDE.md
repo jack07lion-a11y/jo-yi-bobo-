@@ -29,7 +29,7 @@ and a clever ginger cat. The village stream dries up and Yovar sets out to find 
 - `ep1/web/` — the game, runs as static files. Logical height 270, width 400-640, drawn at 2x.
   - `core.js` engine, loading, input, sound, saves; `game.js` rendering and movement;
     `levels.js` zones 1-11 (road → spring); `levels2.js` part two (storm, body, dam, home); `ui.js` menus.
-  - `data.json` zone geometry and sprite manifest (generated); `a/` sprites and sounds (generated); `a/intro.mp4` trailer.
+  - `data.json` zone geometry and sprite manifest (generated); `a/` sprites and sounds (generated); `a/trailer1..5.mp4` trailers (1 new game, 2+3 after part one, 4+5 reserved for episode 2).
 - `ep1/zones.py` zone geometry (source of truth). `export.py` sprites, `paint.py` grounds and parallax,
   `colo.py` mountain guardian, `sfx.py`/`sfx2.py` synthesized sounds.
 - `ep1/fix_art.py` post-processes giant art from the pristine copies in `ep1/orig/`. Run it after every `export.py`.

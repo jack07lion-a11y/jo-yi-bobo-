@@ -80,7 +80,7 @@ function intro(done,key='t1',file='trailer1.mp4'){state='intro';Snd.quiet();ui.i
     if(ttl&&t>=ttl.at&&!tl.firstChild){tl.appendChild(el('h1','',ttl.main?CT(ttl.main):T('Ҷӯйи бобо')));tl.appendChild(el('p','',CT(ttl.sub)));tl.classList.add('on')}},100);
   let skip=null;v.onclick=()=>{if(v.paused){v.play();return}if(skip)return;skip=btn('Гузаштан',end,'plain');skip.id='skip';ui.appendChild(skip);setTimeout(()=>{if(skip){skip.remove();skip=null}},3200)};
   const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(end)})}
-G.onEnd=()=>{persist();Snd.quiet();menu()};
+G.onEnd=()=>{persist();Snd.quiet();intro(()=>intro(()=>{persist();menu()},'t3','trailer3.mp4'),'t2','trailer2.mp4')};
 G.onSave=()=>{if(state==='menu')menu();else if(state==='slots')slotScreen()};
 /* ---------- the living picture behind the menu ---------- */
 function menuArt(dt){G.t+=dt;cx.imageSmoothingEnabled=false;const g=cx.createLinearGradient(0,0,0,540);g.addColorStop(0,'#40549c');g.addColorStop(.55,'#d894a0');g.addColorStop(.85,'#ffc884');cx.fillStyle=g;cx.fillRect(0,0,W*SC,540);
