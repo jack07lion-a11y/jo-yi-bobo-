@@ -11,7 +11,7 @@ async function loadAll(progress){
   DATA=await (await fetch('data.json')).json();progress(.05);await Promise.all([pack('img'),pack('snd')]);progress(.5);
   const names=Object.keys(DATA.sprites).filter(n=>n!=='washer'&&n!=='masonarm').concat(
    ['cart','wheel','stonewheel','nest','washer','washhand','mason','masonhand','masonarm','skin_s','skin_w','skin_l','colo','treehand','lhand','log','stick','boughs','shape0','shape1','shape2','hole0','hole1','hole2','chime0','chime1','chime2','chime3','plank','rock0','rock1','rock2','slab','rocks3','apple','stepstone','colossus',
-    'm1','m2','f1','front','cloud0','cloud1','cloud2','cloud3','cloud4','cloud5','vg_back','vg_near','forest','forest2','spires','spires2','hills','swamp','swamp2','cave1','cave2','deep1','deep2']);
+    'm1','m2','f1','front','cloud0','cloud1','cloud2','cloud3','cloud4','cloud5','vg_back','vg_near','forest','forest2','spires','spires2','hills','swamp','swamp2','cave1','cave2','deep1','deep2'].concat(['dawn','gold','night'].flatMap(m=>['c1','d1','c2','d2','d3','sky'].map(n=>'e_'+n+'_'+m))));
   for(const z in DATA.zones) names.push('g_'+z,'d_'+z);
   const u=[...new Set(names)]; let k=0;
   await Promise.all(u.map(n=>loadImg(n).then(()=>progress(.5+.5*(++k/u.length)))));

@@ -31,6 +31,7 @@ const wetFloor=(x,y)=>{const w=waterAt(x);return w&&y>w[2]+4};
 function swipeUp(){
   if(P.lock||P.st!=='walk'||G.swim)return;
   const dir=In.x?Math.sign(In.x):P.face; P.face=dir;
+  if(Z.glide&&!P.crouch){const g=Z.glide(P.x,dir);if(g){jumpTo(g.x,g.y,g.h,g.dur);return}}
   if(P.crouch){const b=blockAt(P.x-8,P.x+8);if(!b||b.type!=='low'){P.crouch=false}return}
   for(let d=4;d<=46;d+=2){const w=wallAt(P.x+dir*d,P.y);if(w){ if(P.y-w.y<=56){climbTo(P.x+dir*(d+12),w.y);Z.used.climb=1}else{jumpTo(P.x,P.y,22);Z.tooHigh&&Z.tooHigh()}return}}
   const L=findLanding(dir);
@@ -49,11 +50,11 @@ function updateHero(dt){
     else{const k=Math.min(1,u/.78);P.y=lerp(a.y0,a.y1,k)-(u>.78?Math.sin((u-.78)/.22*Math.PI)*6:0);P.x=u<.7?a.x0+(a.x1-a.x0)*.12*k:lerp(a.x0+(a.x1-a.x0)*.12,a.x1,(u-.7)/.3);if(Math.floor(a.t*4)!==Math.floor((a.t-dt)*4))Snd.play('step_rock'+(Math.random()*3|0),.5)}
     if(u>=1){P.st='walk';P.y=a.y1;P.x=a.x1;P.landT=.16;const f=floorAt(P.x,P.y);if(f){const w=waterAt(P.x);Snd.play(w&&f.y>w[2]?'splash2':'land',.55);dust(P.x,P.y,8)}} return}
   if(P.st==='fall'){P.vy+=620*dt;P.y+=P.vy*dt;P.x+=P.vx*dt*.7;const f=floorAt(P.x,P.y-P.vy*dt,2);if(f&&P.y>=f.y){P.y=f.y;P.st='walk';P.landT=.2;Snd.play('land',.7);dust(P.x,P.y,12)}if(P.y>340)respawn();return}
-  if(P.st==='slide'){const f=floorAt(P.x,P.y,30);P.x+=P.face*(In.y>.4?190:140)*dt;const g=floorAt(P.x,P.y,30);if(g){P.y=g.y;if(g.m!=='s'){P.st='walk';P.landT=.2;Snd.play('land',.5)}}Snd.loop('slide',P.st==='slide'?.55:0,'fx',.1);if(Math.random()<.7)dust(P.x-P.face*10,P.y,2);return}
+  if(P.st==='slide'){const f=floorAt(P.x,P.y,30);P.x+=P.face*(In.y>.4?190:140)*dt;const g=floorAt(P.x,P.y,30);if(g){P.y=g.y;if(g.m!=='s'||(Z.biome[1]==='_'&&!(g.s&&g.s[3]>g.s[2]+8))){P.st='walk';P.landT=.2;Snd.play('land',.5)}}Snd.loop('slide',P.st==='slide'?.55:0,'fx',.1);if(Math.random()<.7)dust(P.x-P.face*10,P.y,2);return}
   P.landT=Math.max(0,(P.landT||0)-dt);
   let ix=(P.lock||dlg)?0:In.x; if(P.auto!==undefined&&P.auto!==null){const d=P.auto.x-P.x; if(Math.abs(d)<3){P.auto.res();P.auto=null;ix=0}else ix=Math.sign(d)*.8}
   let v=0; if(ix){v=Math.sign(ix)*(Math.abs(ix)>1.12?112:58*clamp(Math.abs(ix)+.35,.55,1))}
-  if(P.crouch)v=clamp(v,-30,30); const here=floorAt(P.x,P.y), wh=waterAt(P.x); const wading=wh&&P.y>wh[2]; if(wading)v*=.55; if(here&&here.m==='m')v*=.82;
+  if(P.crouch)v=clamp(v,-30,30); const here=floorAt(P.x,P.y), wh=waterAt(P.x); const wading=wh&&P.y>wh[2]; if(wading)v*=.55; if(here&&here.m==='m')v*=.82; if(Z.biome[1]==='_'&&here&&here.m==='s'){v*=.88;if(here.s&&here.s[3]<here.s[2]-6&&v>0)v*=.8}
   if(grab){v=clamp(v,-30,30)}
   P.vx=v; if(v&&!grab)P.face=Math.sign(v);
   P.edge=false;
@@ -199,10 +200,11 @@ function eye(x,y,r,o={}){ /* a huge living eye that watches the hero */
   const t=o.look||{x:P.x,y:P.y-50},dx=t.x-x,dy=t.y-y,l=Math.hypot(dx,dy)||1,gx=x+dx/l*r*.5,gy=y+dy/l*r*.4;disc(gx,gy,r*.3,o.iris||'#c8862c');disc(gx,gy,r*.16,'#181018');disc(gx-r*.1,gy-r*.12,r*.07,'#fff');
   cx.fillStyle=lid;cx.beginPath();cx.ellipse(sx(x),sy(y),(r+2)*Cam.z*SC,(r*.8+2)*Cam.z*SC,0,Math.PI*1.18,Math.PI*1.82);cx.fill()}
 /* ---------- background ---------- */
-const SKY={forest:['#5c86c4','#a4c0e4','#f4d4bc'],gorge:['#5478b4','#98b0d4','#f0c8a4'],steppe:['#6c98d0','#b8d0e8','#fce4b4'],river:['#5890cc','#a8d0e8','#f8dcc0'],night:['#080c26','#141e48','#34346a'],
+const SKY={e_dawn:['#4a3a82','#c8708c','#f8b480'],e_gold:['#6a8ccc','#f0c890','#fcdca0'],e_night:['#0f1238','#2c2a6c','#5a3a86'],forest:['#5c86c4','#a4c0e4','#f4d4bc'],gorge:['#5478b4','#98b0d4','#f0c8a4'],steppe:['#6c98d0','#b8d0e8','#fce4b4'],river:['#5890cc','#a8d0e8','#f8dcc0'],night:['#080c26','#141e48','#34346a'],
  marsh:['#586870','#8c9c9c','#b8c0b4'],grove:['#6c8cc0','#d4c4c8','#ffd8a4'],cave:['#0c0a18','#18142c','#241c38'],deep:['#2c94b0','#125a7c','#061c34'],pass:['#4c70b8','#d8a8b0','#ffc884'],
  storm:['#0e101e','#2a2e44','#585c70'],giant:['#524888','#c4889c','#ffc690'],dawn:['#2c3874','#a47498','#f8b886'],village:['#5c8cd0','#b8d4ec','#ffe4bc']};
-const LAY={forest:[['m1',.05],['m2',.11],['f1',.22],['forest',.45]],gorge:[['m1',.05],['m2',.1],['spires',.28],['spires2',.5]],steppe:[['m1',.05],['m2',.1],['f1',.2],['hills',.4]],
+const LAYE=m=>[['e_c1_'+m,.2],['e_d1_'+m,.3],['e_c2_'+m,.5],['e_d2_'+m,.6],['e_d3_'+m,.85]];
+const LAY={e_dawn:LAYE('dawn'),e_gold:LAYE('gold'),e_night:LAYE('night'),forest:[['m1',.05],['m2',.11],['f1',.22],['forest',.45]],gorge:[['m1',.05],['m2',.1],['spires',.28],['spires2',.5]],steppe:[['m1',.05],['m2',.1],['f1',.2],['hills',.4]],
  river:[['m1',.05],['m2',.12],['f1',.34],['forest',.55]],night:[['m1',.05],['m2',.1],['forest',.32],['forest2',.56]],marsh:[['m1',.04],['swamp',.24],['swamp2',.5]],
  grove:[['m1',.05],['f1',.2],['forest',.36],['forest2',.58]],cave:[['cave1',.28],['cave2',.56]],deep:[['deep1',.3],['deep2',.6]],pass:[['m1',.04],['m2',.09],['f1',.18],['hills',.36]],
  storm:[['m1',.04],['m2',.09],['spires',.28],['spires2',.5]],giant:[['m1',.04],['m2',.09],['f1',.2]],dawn:[['m1',.05],['m2',.1],['f1',.22]],village:[['m1',.05],['m2',.1],['f1',.22],['forest',.45]]};
@@ -214,6 +216,7 @@ function stack(x,top,bot,w,seed){let y=bot+4,i=0;const s=()=>Cam.z*SC;while(y>to
 function veil(y,c,a){const g=cx.createLinearGradient(0,y,0,y+150);g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(1,`rgba(${c},${a})`);cx.fillStyle=g;cx.fillRect(0,y,W*SC,540-y)}
 function drawBack(){
   const b=Z.sky||Z.biome,s=SKY[Z.biome],g=cx.createLinearGradient(0,0,0,540);g.addColorStop(0,s[0]);g.addColorStop(.5,s[1]);g.addColorStop(.85,s[2]);cx.fillStyle=g;cx.fillRect(0,0,W*SC,540);
+  if(Z.biome[0]==='e'&&Z.biome[1]==='_'){const sk=IMG['e_sky_'+Z.biome.slice(2)];if(sk)cx.drawImage(sk,0,0,W*SC,540)}
   if(Z.biome==='night'){for(let i=0;i<110;i++){const x=(i*173.3)%(W*SC),y=(i*97.7)%330;cx.globalAlpha=.35+.5*Math.abs(Math.sin(G.t*(.5+i%5*.23)+i));cx.fillStyle=i%7?'#fff':'#ffe0a0';cx.fillRect(x,y,i%11?2:4,i%11?2:4)}cx.globalAlpha=1;cx.fillStyle='#f4ecd0';cx.beginPath();cx.arc(W*SC*.8,86,30,0,7);cx.fill()}
   if(['forest','steppe','river','pass','gorge','grove','giant','dawn','village'].includes(Z.biome)){for(let i=0;i<6;i++){const im=IMG['cloud'+i];if(!im)continue;const k=2*(1+(Cam.z-1)*.1);const x=((i*263+G.t*(4+i)-Cam.x*.05)%(W+260)+W+260)%(W+260)-150;cx.drawImage(im,x*SC,(14+(i*37)%90)*k,im.width*k,im.height*k)}}
   if(Z.biome==='deep'){cx.save();cx.globalCompositeOperation='lighter';for(let i=0;i<6;i++){const x=((i*310-Cam.x*.5)%1400+1400)%1400-200+Math.sin(G.t*.4+i)*40;cx.fillStyle='rgba(140,230,255,.05)';cx.beginPath();cx.moveTo(x,0);cx.lineTo(x+70,0);cx.lineTo(x+250,540);cx.lineTo(x+120,540);cx.fill()}cx.restore()}
@@ -236,6 +239,7 @@ function drawBanks(){if(Z.name!=='camp')return;const poly=(pts,c)=>{cx.fillStyle
     for(const [u,v,r] of [[19,238,5],[9,252,3.6],[25,247,3]]){disc(e+d*u,v+1,r,'#101c24');disc(e+d*u-.5,v,r*.86,'#44545a');box(e+d*u-r*.6,v-r*.6,r,1.3,'#7c8c8c')}
     for(let k=0;k<11;k++){const u=-3+k*2.2,y=229+Math.max(0,u-8)*.45;line(e+d*u,y+1,e+d*(u+(k%3-1)*2.5),y-4-k*5%8,1.2,['#4c6c58','#2c4c4c','#5c8464'][k%3])}}}
 function drawAmbient(dt){const b=Z.biome,vw=W/Cam.z;const add=o=>parts.length<260&&parts.push(o);
+  if(b[1]==='_'&&Math.random()<dt*(Z.gust&&Z.gust()?26:5))add({x:Cam.x+rnd(-20,vw),y:rnd(110,232),vx:Z.gust&&Z.gust()?rnd(120,220):rnd(8,30),vy:rnd(-6,4),life:rnd(1,2.4),c:b==='e_night'?'#a898cc':'#f0d4a0',r:rnd(.8,1.6)});
   if((b==='forest'||b==='gorge'||b==='steppe'||b==='pass'||b==='grove'||b==='giant'||b==='dawn'||b==='village')&&Math.random()<dt*3)add({x:Cam.x+rnd(0,vw+80),y:rnd(20,160),vx:rnd(-30,-8),vy:rnd(8,22),life:6,c:['#ffd860','#e89c40','#b8d060','#fff0c0'][Math.random()*4|0],r:rnd(1.2,2.4)});
   if((b==='night'||b==='marsh')&&Math.random()<dt*3.5)add({x:Cam.x+rnd(0,vw),y:rnd(130,225),vx:rnd(-8,8),vy:rnd(-8,6),life:rnd(2,5),c:b==='night'?'#d8ff80':'#a0f0d0',r:1.6,glow:1});
   if(b==='cave'&&Math.random()<dt*2)add({x:Cam.x+rnd(0,vw),y:rnd(0,40),vx:0,vy:20,g:240,life:1,c:'#8cc8f0',r:1.4});
@@ -257,14 +261,14 @@ function drawWorld(dt){
   if(!Z.noHero){
     const cf=Cat.anim==='run'?Math.floor(Cat.dist/50*16):Cat.anim==='walk'?Math.floor(Cat.dist/30*16):Math.floor((Cat.t||0)*5);
     if(!Cat.hidden)spr('cat',Cat.anim,cf,Cat.x,Cat.y+(G.swim?0:0),Cat.face<0&&Cat.anim!=='front'&&Cat.anim!=='back',{rot:G.swim?Math.sin(G.t*3)*.1:0});
-    if(!P.hidden){const [r,i]=heroFrame();spr('hero',r,i,P.x,P.y+(waterAt(P.x)&&!G.swim&&P.y>waterAt(P.x)[2]+2?1:0),P.face<0&&r!=='back');
+    if(!P.hidden){const [r,i]=heroFrame();spr(Z.biome[1]==='_'?'hero2':'hero',r,i,P.x,P.y+(waterAt(P.x)&&!G.swim&&P.y>waterAt(P.x)[2]+2?1:0),P.face<0&&r!=='back');
       if(P.carry){const c=P.carry;img(c,P.x+P.face*22,P.y-34,{ay:.5,k:c.startsWith('shape')?.8:1})}}
   }
   drawWater();drawBanks();
   for(const o of Z.objs)if(!o.off&&o.draw&&o.front)o.draw(o);
   Z.over&&Z.over(dt);
   drawAmbient(dt);drawParts(dt);
-  if(!Z.noFront){const im=IMG.front;if(im&&Z.biome!=='cave'&&Z.biome!=='deep'){const k=(1+(Cam.z-1))*SC,tw=im.width*k;let off=Cam.x*1.5*k;for(let x=-(off%tw);x<W*SC;x+=tw)cx.drawImage(im,x,540-im.height*k+22*k,tw,im.height*k)}}
+  if(!Z.noFront&&Z.biome[1]!=='_'){const im=IMG.front;if(im&&Z.biome!=='cave'&&Z.biome!=='deep'){const k=(1+(Cam.z-1))*SC,tw=im.width*k;let off=Cam.x*1.5*k;for(let x=-(off%tw);x<W*SC;x+=tw)cx.drawImage(im,x,540-im.height*k+22*k,tw,im.height*k)}}
   Z.screen&&Z.screen(dt);
 }
 function camera(dt){
@@ -286,7 +290,7 @@ async function enterZone(name,x){
   const c=floorAt(Cat.x,P.y,60);if(c)Cat.y=c.y;
   G.slot.zone=name;if(!x)G.slot.x=undefined;
   Snd.quiet();
-  LEVELS[name].init(Z);
+  LEVELS[name].init(Z);if(LEVELS[name].update)Z.update=LEVELS[name].update;
   checkpoint(P.x);
   fade={a:1,t:0,speed:1.1};
   LEVELS[name].start&&LEVELS[name].start(Z);

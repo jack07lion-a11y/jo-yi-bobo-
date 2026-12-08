@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, '..', 'web')
 # Tajik originals are taken from the game code, in order of first appearance
 S = []
-for f in ['core.js', 'game.js', 'levels.js', 'levels2.js', 'ui.js', 'index.html']:
+for f in ['core.js', 'game.js', 'levels.js', 'levels2.js', 'ui.js', 'index.html', 'levels3.js']:
     t = open(os.path.join(WEB, f), encoding='utf-8').read()
     for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\]|\\.)*)`", t):
         s = m.group(1) if m.group(1) is not None else m.group(2)

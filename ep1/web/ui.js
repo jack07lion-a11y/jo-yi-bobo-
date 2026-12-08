@@ -20,7 +20,7 @@ const slots=()=>Save.data.slots;
 const lastSlot=()=>{let b=-1;slots().forEach((s,i)=>{if(s&&(b<0||s.updated>slots()[b].updated))b=i});return b};
 function menu(){state='menu';paused=false;Save.purge();const s=screen_('main');s.appendChild(el('h1','', 'Ҷӯйи бобо'));
   const i=lastSlot();if(i>=0)s.appendChild(btn('Идомаи бозӣ',()=>play(i),'first'));
-  s.appendChild(btn('Бозии нав',slotScreen,i<0?'first':''));s.appendChild(btn('Танзимот',()=>settings(menu)));s.appendChild(btn('Дар бораи мо',about))}
+  s.appendChild(btn('Бозии нав',slotScreen,i<0?'first':''));s.appendChild(btn(EP2.title,ep2Screen,''));s.appendChild(btn('Танзимот',()=>settings(menu)));s.appendChild(btn('Дар бораи мо',about))}
 const fmtTime=s=>{const m=Math.floor((s.time||0)/60);return m<1?'Нав оғоз шуд':'Вақти бозӣ: '+m+' дақиқа'};
 const fmtDate=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
 function slotScreen(){state='slots';Save.purge();const s=screen_('dim');s.appendChild(el('h2','','Ҷойҳои нигоҳдорӣ'));const row=el('div','row');s.appendChild(row);
@@ -34,6 +34,10 @@ function slotScreen(){state='slots';Save.purge();const s=screen_('dim');s.append
       else c.appendChild(btn('Нест кардан',()=>askDelete(i),'del'))}
     row.appendChild(c)});
   s.appendChild(btn('Бозгашт',menu,'plain'))}
+function ep2Screen(){state='slots';Save.purge();const s=screen_('dim');s.appendChild(el('h2','',EP2.title));s.appendChild(el('p','',EP2.pick));const row=el('div','row');s.appendChild(row);
+  slots().forEach((sl,i)=>{const c=el('div','slot');c.appendChild(el('b','',['Ҷойи якум','Ҷойи дуюм','Ҷойи сеюм'][i]));c.appendChild(el('small','',sl?fmtTime(sl)+' · '+fmtDate(sl.updated):'Холӣ'));c.appendChild(btn(EP2.start,()=>startEp2(i),'first'));row.appendChild(c)});
+  s.appendChild(btn('Бозгашт',menu,'plain'))}
+function startEp2(i){goFull();Snd.init();let s=slots()[i];if(s&&s.zone&&s.zone[0]==='e'&&s.flags.ep2)return play(i);if(!s)s=slots()[i]={zone:'e1',flags:{},time:0,updated:Date.now()};s.flags.ep2=1;s.zone='e1';delete s.x;delete s.deleteAt;Save.commit();intro(()=>start(i),'t4','trailer4.mp4')}
 function askDelete(i){const s=screen_('dim'),c=el('div','card');s.appendChild(c);c.appendChild(el('b','','Ту аллакай ин бозиро бозӣ кардаӣ.'));
   c.appendChild(el('p','','Ҳозир нест карда намешавад. Агар тасдиқ кунӣ, тахминан баъди 10 рӯз нест мешавад. То он рӯз метавонӣ бозӣ кунӣ ё онро баргардонӣ.'));
   const r=el('div','row');c.appendChild(r);r.appendChild(btn('Не, нигоҳ дор',slotScreen,'first'));
@@ -70,7 +74,7 @@ function resume(){paused=false;In.drop();hud()}
 function toMenu(){persist();Snd.quiet();state='menu';paused=false;G.slot=null;menu()}
 G.toMenu=toMenu;
 function start(i){state='game';paused=false;G.slotIndex=i;G.slot=slots()[i];hud();const z=G.slot.zone||'road';G.t=G.t||0;enterZone(z,G.slot.x||0)}
-function play(i){goFull();Snd.init();const s=slots()[i];if(!s)return newGame(i);if(s.flags.done){if(!s.flags.part2){delete s.flags.done;s.flags.part2=1;s.zone='storm'}else{s.flags={introSeen:1};s.zone='road'}delete s.x}start(i)}
+function play(i){goFull();Snd.init();const s=slots()[i];if(!s)return newGame(i);if(s.flags.done&&!s.flags.ep2){if(!s.flags.part2){delete s.flags.done;s.flags.part2=1;s.zone='storm'}else{s.flags={introSeen:1};s.zone='road'}delete s.x}start(i)}
 function newGame(i){goFull();Snd.init();slots()[i]={zone:'road',flags:{},time:0,updated:Date.now()};Save.commit();intro(()=>start(i))}
 function intro(done,key='t1',file='trailer1.mp4'){state='intro';Snd.quiet();ui.innerHTML='';const v=el('video');v.id='vid';v.src='a/'+file;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.volume=clamp(Save.data.set.fx,0,1);
   const cap=el('div','cap');cap.id='cap';const tl=el('div','ttl');tl.id='ttl';
@@ -80,6 +84,7 @@ function intro(done,key='t1',file='trailer1.mp4'){state='intro';Snd.quiet();ui.i
     if(ttl&&t>=ttl.at&&!tl.firstChild){tl.appendChild(el('h1','',ttl.main?CT(ttl.main):T('Ҷӯйи бобо')));tl.appendChild(el('p','',CT(ttl.sub)));tl.classList.add('on')}},100);
   let skip=null;v.onclick=()=>{if(v.paused){v.play();return}if(skip)return;skip=btn('Гузаштан',end,'plain');skip.id='skip';ui.appendChild(skip);setTimeout(()=>{if(skip){skip.remove();skip=null}},3200)};
   const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(end)})}
+G.onEnd2=()=>{const s=G.slot;if(s){s.zone='e1';delete s.x;for(const k of ['bellFixed','shard','well','camel','fennec','salt','chorus','ep2end'])delete s.flags[k]}persist();Snd.quiet();intro(()=>menu(),'t5','trailer5.mp4')};
 G.onEnd=()=>{persist();Snd.quiet();intro(()=>intro(()=>{persist();menu()},'t3','trailer3.mp4'),'t2','trailer2.mp4')};
 G.onSave=()=>{if(state==='menu')menu();else if(state==='slots')slotScreen()};
 /* ---------- the living picture behind the menu ---------- */

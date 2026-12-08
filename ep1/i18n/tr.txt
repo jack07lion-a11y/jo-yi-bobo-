@@ -373,3 +373,44 @@
 372|Birinchi epizod to‘liq: chashmaga yo‘l va «Uyqu qo‘riqchisi» — bo‘ron, tog‘ devi, keksa to‘g‘on va uyga qaytish. Ikkinchi epizod yo‘lda.|Первый эпизод готов полностью: путь к роднику и «Страж сна» — буря, горный великан, старая плотина и возвращение домой. Второй эпизод в пути.
 373|O‘tkazib yuborish|Пропустить
 374|O‘yiningiz ochilmoqda…|Твоя игра открывается…
+375|Qo‘ng‘iroqning bir parchasi! Hali ham ovozi bor.|Осколок колокола! В нём ещё живёт звук.
+376|Demak, shaharda qo‘ng‘iroq bo‘lgan. Bu parchani o‘sha yerga olib borishim kerak.|Значит, в городе был колокол. Этот осколок надо отнести туда.
+377|Bobom maktubni o‘qidi va rangi oqardi. Sahroda bir shahar jim bo‘lib qolibdi.|Дедушка прочёл письмо и побледнел. В пустыне замолчал целый город.
+378|Biz ketamiz. Sen ham kelasanmi, hamroh?|Мы идём. Ты с нами, друг?
+379|Bir zum to‘xta… va quloq sol.|Постой немного… и прислушайся.
+380|Qum ostidan nimadir ovoz berdi… to‘xta va quloq sol.|Что-то отозвалось под песком… постой и прислушайся.
+381|Tuya, sen ham chanqadingmi? Yur, biz bilan yur.|Верблюд, ты тоже хочешь пить? Пойдём с нами.
+382|Yo‘l uzoq — u yukimni ko‘taradi.|Путь долог — он понесёт мою поклажу.
+383|Quduq tubida hali ozgina suv bor!|На дне колодца ещё осталась вода!
+384|Shamol yo‘q… to‘xta va kut.|Ветра нет… постой и подожди.
+385|Shamol bor! Hozir sakra|Ветер! Прыгай сейчас
+386|Kut…|Жди…
+387|Karvon quduq… Qurib qolgan.|Колодец каравана… Пересох.
+388|Quloq sol: balki quduq suvi hali tirikdir.|Прислушайся: может, вода в колодце ещё жива.
+389|Shamol dara qiladi. Shamol turganda sakrasam — choponim yelkanga aylanadi.|Ветер гуляет по ущелью. Если прыгнуть, когда он дунет, плащ станет парусом.
+390|Mening qo‘shig‘imni eshitding… Kimdir hali tinglayapti!|Ты услышал мою песню… Кто-то ещё слушает!
+391|Biz o‘z ovozimizdan qo‘rqamiz: shahar qo‘ng‘irog‘i yorilib, uning qorovuli ham yo‘qolgan. O‘shandan beri hammamiz jimmiz.|Мы боимся собственного голоса: колокол города раскололся, а его хранитель пропал. С тех пор мы все молчим.
+392|Men o‘sha qo‘ng‘iroqdan bir parcha topdim. Uni shaharga olib boraman.|Я нашёл часть этого колокола. Отнесу её в город.
+393|Yo‘l darvozadan o‘tadi. Men uni qo‘shiq bilan ochaman.|Дорога идёт через ворота. Я открою их песней.
+394|Eshitgan qo‘shig‘ingni tartib bilan bos|Нажимай на ноты в том порядке, как услышал
+395|Bu qanday ovoz? Kimdir qo‘shiq aytayapti…|Что это за звук? Кто-то поёт…
+396|Kichkina tulki! Sen yo‘lni bilasanmi?|Лисёнок! Ты знаешь дорогу?
+397|Tun tushdi. Qum tepaliklari to‘lqinday yuradi.|Настала ночь. Барханы катятся, как волны.
+398|Tepalikdan pastga sirpan — qumda sur!|Скатись с бархана — катайся по песку!
+399|Yuqoriga chiqish qiyin, pastga tushish tezroq.|Подниматься трудно, спускаться быстрее.
+400|Eshik ochildi! Haykal soyasi uning kaliti ekan.|Дверь открылась! Тень статуи была её ключом.
+401|Chiroq devorga haykalning soyasini tushiradi. Chiroq bilan joyingni o‘zgartir.|Фонарь бросает на стену тень статуи. Меняй место вместе с фонарём.
+402|Eski karvonsaroy… Zulmatda chiroqni yoqdim.|Старый караван-сарай… В темноте я зажёг фонарь.
+403|Biz esladik… qo‘shiq har doim ichimizda edi!|Мы вспомнили… песня всегда жила в нас!
+404|Bitta ovoz sinadi, ammo ko‘p ovoz qo‘ng‘iroqni ushlab turadi.|Один голос ломается, но много голосов держат колокол.
+405|Unda hammamiz birga kuylaymiz.|Тогда споём все вместе.
+406|Qo‘shiqni eshitganingdek tartib bilan bos|Нажимай на ноты в том порядке, как услышал
+407|Shahar darvozasi! Hamma joyda odamlar tosh bo‘lib qotib turibdi…|Городские ворота! Повсюду люди стоят как камень…
+408|Odamlar qo‘shiq aytishni xohlaydi, lekin qo‘rqishadi.|Люди хотят петь, но боятся.
+409|Qo‘ng‘iroq yorilib ketgan. Menda uning parchasi bor… lekin bu yetmaydi.|Колокол треснул. У меня есть его осколок… но этого мало.
+410|Shahar kuylasin. Hamma birgalikda!|Пусть город запоет. Все вместе!
+411|Ikkinchi qism tugadi|Вторая часть окончена
+412|Shahar yana kuylaydi — suv ariqqa qaytadi.|Город снова поёт — вода возвращается в арык.
+413|Qo‘ng‘iroq minorasi. Yuqoriga chiqishimiz kerak.|Колокольня. Нам нужно подняться наверх.
+414|Ikkinchi epizod|Второй эпизод
+415|Ikkinchi epizodni qaysi joyda o‘ynaysan?|В каком слоте играть второй эпизод?
