@@ -24,7 +24,12 @@ CUES.t3=[[.8,4.2,{tg:'Нома аз шаҳри дур омад.',uz:'Uzoq shahar
  [9.4,13.8,{tg:'Роҳ аз байни қумҳо мегузарад…',uz:'Yo‘l qumlar orasidan o‘tadi…',ru:'Дорога идёт сквозь пески…'}],
  [15.2,18.4,{tg:'Тӯфон ҳама чизро мепӯшонад.',uz:'Bo‘ron hamma narsani ko‘mib ketadi.',ru:'Буря заметает всё.'}],
  [19.4,23.6,{tg:'Шаҳре, ки ҳама дар он хомӯш шудаанд.',uz:'Hamma jim bo‘lib qolgan shahar.',ru:'Город, в котором все замолчали.'}]];
-const TITLES={t3:{at:25.6,main:{tg:'Номаи шаҳри хомӯш',uz:'Sukunat shahri maktubi',ru:'Письмо безмолвного города'},sub:{tg:'Эпизоди дуюм · ба зудӣ',uz:'Ikkinchi epizod · tez orada',ru:'Второй эпизод · скоро'}},t2:{at:26.2,main:{tg:'Қисми якум ба охир расид',uz:'Birinchi qism yakunlandi',ru:'Первая часть завершена'},sub:{tg:'Давомаш ба зудӣ.',uz:'Davomi tez orada.',ru:'Продолжение скоро.'}},t1:{at:24.4,sub:{tg:'Некӣ ҳеҷ гоҳ гум намешавад.',uz:'Yaxshilik hech qachon yo‘qolmaydi.',ru:'Добро никогда не пропадает.'}}};
+CUES.t4=[[.9,4.2,{tg:'Шабона дар биёбон — ва нома ҳанӯз дар даст.',uz:'Sahroda tun — maktub hamon qo‘lda.',ru:'Ночь в пустыне — и письмо всё ещё в руках.'}],
+ [5,8.8,{tg:'Ин ҷо бояд шунид, на фақат дид.',uz:'Bu yerda ko‘rishdan ko‘ra tinglash kerak.',ru:'Здесь нужно не только смотреть, но и слушать.'}],
+ [9.6,13.2,{tg:'Қум нарм аст, роҳ — нав.',uz:'Qum yumshoq, yo‘l esa yangi.',ru:'Песок мягок, путь нов.'}],
+ [14,17.4,{tg:'Чароғ дар торикӣ роҳро нишон медиҳад.',uz:'Chiroq zulmatda yo‘lni ko‘rsatadi.',ru:'Светильник показывает путь во тьме.'}],
+ [18.6,22.8,{tg:'Агар овоз диҳӣ, шояд касе ҷавоб диҳад.',uz:'Ovoz bersang, kimdir javob berar.',ru:'Подашь голос — и кто-нибудь ответит.'}]];
+const TITLES={t4:{at:24.6,main:{tg:'Номаи шаҳри хомӯш',uz:'Sukunat shahri maktubi',ru:'Письмо безмолвного города'},sub:{tg:'Эпизоди дуюм',uz:'Ikkinchi epizod',ru:'Второй эпизод'}},t3:{at:25.6,main:{tg:'Номаи шаҳри хомӯш',uz:'Sukunat shahri maktubi',ru:'Письмо безмолвного города'},sub:{tg:'Эпизоди дуюм · ба зудӣ',uz:'Ikkinchi epizod · tez orada',ru:'Второй эпизод · скоро'}},t2:{at:26.2,main:{tg:'Қисми якум ба охир расид',uz:'Birinchi qism yakunlandi',ru:'Первая часть завершена'},sub:{tg:'Давомаш ба зудӣ.',uz:'Davomi tez orada.',ru:'Продолжение скоро.'}},t1:{at:24.4,sub:{tg:'Некӣ ҳеҷ гоҳ гум намешавад.',uz:'Yaxshilik hech qachon yo‘qolmaydi.',ru:'Добро никогда не пропадает.'}}};
 const CT=o=>o[LANG]||o.tg;
 let LANG='tg';
 function setLang(l){if(!TR[l]&&l!=='tg')l='tg';LANG=l;try{document.documentElement.lang=l;document.title=T('Ҷӯйи бобо')}catch(e){}}

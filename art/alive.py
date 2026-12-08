@@ -31,11 +31,11 @@ def hero(d,mode='idle',t=0.0,ph=0.0,talk=False,pack=True,outfit='au'):
         return breathe(im,(74,52),t,2.4)
     return _h8(d,q(ph%6.28319,16),mode,q(t%4,12),blinkf(t),m,pack,outfit)
 @lru_cache(maxsize=2000)
-def _pose(legs,arms,lean,hip,blink,mouth,pack,sit): return rig.hero(legs,arms,lean=lean,hip=hip,blink=blink,mouth=mouth,pack=pack,sit=sit)
-def pose(legs,arms,lean=0.0,hip=0.0,t=0.0,talk=False,pack=True,sit=False):
+def _pose(legs,arms,lean,hip,blink,mouth,pack,sit,outfit='au'): return rig.hero(legs,arms,lean=lean,hip=hip,blink=blink,mouth=mouth,pack=pack,sit=sit,outfit=outfit)
+def pose(legs,arms,lean=0.0,hip=0.0,t=0.0,talk=False,pack=True,sit=False,outfit='au'):
     r=lambda v:round(v,2)
     legs=tuple((r(a),r(b)) for a,b in legs); arms=tuple((r(a),r(b)) for a,b in arms)
-    im,h=_pose(legs,arms,r(lean),r(hip),blinkf(t),int(talk and int(t*10)%3>0),pack,sit); return im.copy(),h
+    im,h=_pose(legs,arms,r(lean),r(hip),blinkf(t),int(talk and int(t*10)%3>0),pack,sit,outfit); return im.copy(),h
 def kneel(t,talk=False,nod=0.0):
     im,_=pose(((1.5,1.55),(.05,1.62)),((.55,.9),(.35,.8)),lean=.12+nod,hip=15,t=t,talk=talk,pack=False)
     return breathe(im,(88,70),t,2.4,.9)
