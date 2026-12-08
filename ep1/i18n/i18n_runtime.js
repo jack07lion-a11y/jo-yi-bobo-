@@ -5,6 +5,17 @@ const LANGS=[['tg','Тоҷикӣ'],['uz','Oʻzbekcha'],['ru','Русский']];
 const TR={uz:/*UZ*/{},ru:/*RU*/{}};
 const LEGAL=/*LEGAL*/{};
 const FRAG=['Нав оғоз шуд','Ҳезум: ',' аз 3','Вақти бозӣ: ',' дақиқа',' · То охир расид',' · Давомаш омад!','Баъди ',' рӯз нест мешавад. То он вақт бозӣ кардан мумкин.'];
+/* captions of the trailers: [from, to, {tg,uz,ru}] in seconds; kept here so the burned-in video stays language-free */
+const CUES={
+ t1:[[.9,3.9,{tg:'Деҳае буд, ки ҷӯй онро зинда медошт.',uz:'Bir qishloq bor edi — uni ariq tirik tutardi.',ru:'Была деревня, которую поддерживал в жизни ручей.'}],
+     [5,8.6,{tg:'Рӯзе ҷӯй хушк шуд.',uz:'Bir kuni ariq qurib qoldi.',ru:'Однажды ручей пересох.'}],
+     [9.6,12.8,{tg:'Бобо гуфт: «Сарчашмаро ту ёб».',uz:'Bobo dedi: «Chashmani sen top».',ru:'Дедушка сказал: «Найди исток ты».'}],
+     [13.6,15.9,{tg:'Ёвар бо мушаки зираки худ ба роҳ баромад.',uz:'Yovar aqlli mushugi bilan yo‘lga chiqdi.',ru:'Ёвар отправился в путь со своим умным котом.'}],
+     [16.8,20.8,{tg:'Дар охири роҳ — касе, ки садои туро намешунавад.',uz:'Yo‘lning oxirida — sening ovozingni eshitmaydigan kimdir.',ru:'В конце пути — тот, кто не слышит твоего голоса.'}],
+     [21.2,23.6,{tg:'Ҳар некӣ роҳеро мекушояд.',uz:'Har bir yaxshilik bir yo‘l ochadi.',ru:'Каждое добро открывает дорогу.'}]],
+};
+const TITLES={t1:{at:24.4,sub:{tg:'Некӣ ҳеҷ гоҳ гум намешавад.',uz:'Yaxshilik hech qachon yo‘qolmaydi.',ru:'Добро никогда не пропадает.'}}};
+const CT=o=>o[LANG]||o.tg;
 let LANG='tg';
 function setLang(l){if(!TR[l]&&l!=='tg')l='tg';LANG=l;try{document.documentElement.lang=l;document.title=T('Ҷӯйи бобо')}catch(e){}}
 function T(s){if(LANG==='tg'||typeof s!=='string'||!s)return s;const t=TR[LANG];if(t[s]!==undefined)return t[s];
