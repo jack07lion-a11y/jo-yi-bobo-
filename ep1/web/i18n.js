@@ -14,7 +14,12 @@ const CUES={
      [16.8,20.8,{tg:'Дар охири роҳ — касе, ки садои туро намешунавад.',uz:'Yo‘lning oxirida — sening ovozingni eshitmaydigan kimdir.',ru:'В конце пути — тот, кто не слышит твоего голоса.'}],
      [21.2,23.6,{tg:'Ҳар некӣ роҳеро мекушояд.',uz:'Har bir yaxshilik bir yo‘l ochadi.',ru:'Каждое добро открывает дорогу.'}]],
 };
-const TITLES={t1:{at:24.4,sub:{tg:'Некӣ ҳеҷ гоҳ гум намешавад.',uz:'Yaxshilik hech qachon yo‘qolmaydi.',ru:'Добро никогда не пропадает.'}}};
+CUES.t2=[[.9,4.6,{tg:'Об баргашт.',uz:'Suv qaytdi.',ru:'Вода вернулась.'}],
+ [5.6,9.4,{tg:'Ҳар ҷӯйча бо ёрии касе кушода шуд.',uz:'Har bir ariq kimningdir yordami bilan ochildi.',ru:'Каждый арык открылся чьей-то помощью.'}],
+ [10.6,13.6,{tg:'Нигаҳбон ниҳоят хоб кард.',uz:'Qo‘riqchi nihoyat uxladi.',ru:'Страж наконец уснул.'}],
+ [15,20,{tg:'Умри мо кӯтоҳ аст. Некӣ боқӣ мемонад.',uz:'Umrimiz qisqa. Yaxshilik qoladi.',ru:'Наш век короток. Добро остаётся.'}],
+ [22,25.6,{tg:'Дар роҳи дур чароғе пайдо шуд…',uz:'Uzoq yo‘lda bir chiroq ko‘rindi…',ru:'На далёкой дороге показался огонёк…'}]];
+const TITLES={t2:{at:26.2,main:{tg:'Қисми якум ба охир расид',uz:'Birinchi qism yakunlandi',ru:'Первая часть завершена'},sub:{tg:'Давомаш ба зудӣ.',uz:'Davomi tez orada.',ru:'Продолжение скоро.'}},t1:{at:24.4,sub:{tg:'Некӣ ҳеҷ гоҳ гум намешавад.',uz:'Yaxshilik hech qachon yo‘qolmaydi.',ru:'Добро никогда не пропадает.'}}};
 const CT=o=>o[LANG]||o.tg;
 let LANG='tg';
 function setLang(l){if(!TR[l]&&l!=='tg')l='tg';LANG=l;try{document.documentElement.lang=l;document.title=T('Ҷӯйи бобо')}catch(e){}}

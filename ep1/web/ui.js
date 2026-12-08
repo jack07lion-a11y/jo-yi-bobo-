@@ -77,7 +77,7 @@ function intro(done,key='t1',file='trailer1.mp4'){state='intro';Snd.quiet();ui.i
   let over=false;const end=()=>{if(over)return;over=true;clearInterval(iv);v.pause();done()};v.onended=end;v.onerror=end;ui.appendChild(v);ui.appendChild(cap);ui.appendChild(tl);
   const cues=CUES[key]||[],ttl=TITLES[key];let shown=null;
   const iv=setInterval(()=>{const t=v.currentTime;let c=cues.find(q=>t>=q[0]&&t<q[1]);const k=c?CT(c[2]):'';if(k!==shown){shown=k;cap.textContent=k;cap.style.opacity=k?1:0}
-    if(ttl&&t>=ttl.at&&!tl.firstChild){tl.appendChild(el('h1','',T('Ҷӯйи бобо')));tl.appendChild(el('p','',CT(ttl.sub)));tl.classList.add('on')}},100);
+    if(ttl&&t>=ttl.at&&!tl.firstChild){tl.appendChild(el('h1','',ttl.main?CT(ttl.main):T('Ҷӯйи бобо')));tl.appendChild(el('p','',CT(ttl.sub)));tl.classList.add('on')}},100);
   let skip=null;v.onclick=()=>{if(v.paused){v.play();return}if(skip)return;skip=btn('Гузаштан',end,'plain');skip.id='skip';ui.appendChild(skip);setTimeout(()=>{if(skip){skip.remove();skip=null}},3200)};
   const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(end)})}
 G.onEnd=()=>{persist();Snd.quiet();menu()};
