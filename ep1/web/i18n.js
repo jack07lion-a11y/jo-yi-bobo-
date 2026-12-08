@@ -19,7 +19,12 @@ CUES.t2=[[.9,4.6,{tg:'Об баргашт.',uz:'Suv qaytdi.',ru:'Вода вер
  [10.6,13.6,{tg:'Нигаҳбон ниҳоят хоб кард.',uz:'Qo‘riqchi nihoyat uxladi.',ru:'Страж наконец уснул.'}],
  [15,20,{tg:'Умри мо кӯтоҳ аст. Некӣ боқӣ мемонад.',uz:'Umrimiz qisqa. Yaxshilik qoladi.',ru:'Наш век короток. Добро остаётся.'}],
  [22,25.6,{tg:'Дар роҳи дур чароғе пайдо шуд…',uz:'Uzoq yo‘lda bir chiroq ko‘rindi…',ru:'На далёкой дороге показался огонёк…'}]];
-const TITLES={t2:{at:26.2,main:{tg:'Қисми якум ба охир расид',uz:'Birinchi qism yakunlandi',ru:'Первая часть завершена'},sub:{tg:'Давомаш ба зудӣ.',uz:'Davomi tez orada.',ru:'Продолжение скоро.'}},t1:{at:24.4,sub:{tg:'Некӣ ҳеҷ гоҳ гум намешавад.',uz:'Yaxshilik hech qachon yo‘qolmaydi.',ru:'Добро никогда не пропадает.'}}};
+CUES.t3=[[.8,4.2,{tg:'Нома аз шаҳри дур омад.',uz:'Uzoq shahardan maktub keldi.',ru:'Из далёкого города пришло письмо.'}],
+ [4.9,8.4,{tg:'Ёвар боз ба роҳ баромад.',uz:'Yovar yana yo‘lga chiqdi.',ru:'Ёвар вновь отправился в путь.'}],
+ [9.4,13.8,{tg:'Роҳ аз байни қумҳо мегузарад…',uz:'Yo‘l qumlar orasidan o‘tadi…',ru:'Дорога идёт сквозь пески…'}],
+ [15.2,18.4,{tg:'Тӯфон ҳама чизро мепӯшонад.',uz:'Bo‘ron hamma narsani ko‘mib ketadi.',ru:'Буря заметает всё.'}],
+ [19.4,23.6,{tg:'Шаҳре, ки ҳама дар он хомӯш шудаанд.',uz:'Hamma jim bo‘lib qolgan shahar.',ru:'Город, в котором все замолчали.'}]];
+const TITLES={t3:{at:25.6,main:{tg:'Номаи шаҳри хомӯш',uz:'Sukunat shahri maktubi',ru:'Письмо безмолвного города'},sub:{tg:'Эпизоди дуюм · ба зудӣ',uz:'Ikkinchi epizod · tez orada',ru:'Второй эпизод · скоро'}},t2:{at:26.2,main:{tg:'Қисми якум ба охир расид',uz:'Birinchi qism yakunlandi',ru:'Первая часть завершена'},sub:{tg:'Давомаш ба зудӣ.',uz:'Davomi tez orada.',ru:'Продолжение скоро.'}},t1:{at:24.4,sub:{tg:'Некӣ ҳеҷ гоҳ гум намешавад.',uz:'Yaxshilik hech qachon yo‘qolmaydi.',ru:'Добро никогда не пропадает.'}}};
 const CT=o=>o[LANG]||o.tg;
 let LANG='tg';
 function setLang(l){if(!TR[l]&&l!=='tg')l='tg';LANG=l;try{document.documentElement.lang=l;document.title=T('Ҷӯйи бобо')}catch(e){}}

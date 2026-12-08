@@ -20,6 +20,7 @@ class P:
 def end(a,ang,l): return (a[0]+math.sin(ang)*l,a[1]+math.cos(ang)*l)
 OUT={'au':dict(jac='3f8a64',jd='286048',jl='62ac80',pa='3a4c74',pd='283658'),
      'wi':dict(jac='b04438',jd='7c2a2c',jl='d4685a',pa='4a4450',pd='322e3a'),
+     'ds':dict(jac='c9a25c',jd='8c6c3a',jl='ecd08c',pa='3a3c70',pd='282a54'),
      'rn':dict(jac='c89a34',jd='95701f',jl='ecc45c',pa='3c4a5a',pd='2a3444')}
 def hero(legs=((0,0),(0,0)),arms=((0.1,0.3),(-.1,.2)),lean=0.0,hip=0.0,outfit='au',blink=False,mouth=0,prop=None,pang=0.0,pack=True,sit=False,look=0.0):
     p=P(130,120); o=OUT[outfit]; H=(62,76+hip)
@@ -49,6 +50,7 @@ def hero(legs=((0,0),(0,0)),arms=((0.1,0.3),(-.1,.2)),lean=0.0,hip=0.0,outfit='a
     p.taper(H,chest,17,19,o['jac']); p.taper((H[0]-5,H[1]-1),(chest[0]-6,chest[1]+2),5,6,o['jd'])
     p.ln([(chest[0]+5,chest[1]-3),(H[0]+5,H[1]-3)],1.2,'e6d69a'); p.ln([(chest[0]-7,chest[1]-1),((chest[0]+H[0])/2+3,(chest[1]+H[1])/2+2)],2.6,'5c361f')
     p.ln([(H[0]-8,H[1]-1),(H[0]+9,H[1]-1)],4,'553220'); p.el(H[0]+5,H[1]-1,2,2,'f0c85a'); p.el((H[0]+chest[0])/2+4,(H[1]+chest[1])/2+5,3,2.4,o['jd'])
+    if outfit=='ds': p.ln([(chest[0]-7,chest[1]-4),(chest[0]+8,chest[1]-3)],6,'d8553c')
     if outfit=='wi': p.ln([(chest[0]-7,chest[1]-4),(chest[0]+8,chest[1]-3)],6,'ece4d4'); p.ln([(chest[0]-6,chest[1]-2),(chest[0]-12,chest[1]+9+math.sin(pang*3)*2)],4,'3a8aa0')
     else: p.ln([(chest[0]-3,chest[1]-4),(chest[0]+2,chest[1]+1),(chest[0]+7,chest[1]-4)],2.4,'ece0c4')
     # head: long jaw, ear, big round eyes with small pupils
@@ -65,8 +67,10 @@ def hero(legs=((0,0),(0,0)),arms=((0.1,0.3),(-.1,.2)),lean=0.0,hip=0.0,outfit='a
     p.poly([(x+7,y+1),(x+13.5,y+5),(x+7.5,y+6)],'d89264')
     if mouth: p.el(x+5,y+8,2.2,1.8,'6a2c2c')
     else: p.ln([(x+2.5,y+8),(x+5,y+8.8),(x+7.5,y+7.8)],.9,'8a4436')
-    if outfit=='wi':
-        p.poly([(x-12,y-7),(x-9,y-17),(x+3,y-20),(x+11,y-15),(x+13,y-7)],'5a3c2c'); p.ln([(x-11,y-7),(x+12,y-7)],5,'d8c8b0'); p.ln([(x-9,y-4),(x-10,y+7)],4,'d8c8b0')
+    if outfit in('wi','ds'):
+        hc,sc=('5a3c2c','d8c8b0') if outfit=='wi' else ('2c4a8c','eadfc4')
+        p.poly([(x-12,y-7),(x-9,y-17),(x+3,y-20),(x+11,y-15),(x+13,y-7)],hc); p.ln([(x-11,y-7),(x+12,y-7)],5,sc); p.ln([(x-9,y-4),(x-10,y+7)],4,sc)
+        if outfit=='ds': p.ln([(x-10,y+6),(x-16,y+12+math.sin(pang*3)*2),(x-22,y+9)],3.2,'d8553c')
     else:
         p.poly([(x-10,y-9),(x-7,y-16),(x,y-18),(x+7,y-16),(x+11,y-9)],'191720')
         p.ln([(x-10,y-9.5),(x+11,y-9.5)],1.8,'b83640')

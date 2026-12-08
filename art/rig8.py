@@ -87,6 +87,7 @@ def view_hero(view,legs,arms,hip,lean,outfit='au',blink=False,mouth=0,pack=True,
             q=pr(sd*5.5,chy+11,chz+8); p.el(q[0],q[1],2.4*max(.4,1-(sd>0)*s*.6),1.8,o['jd'])
     elif pack: backpack()
     if outfit=='wi': p.ln([(CH[0]-8*wt,CH[1]-5),(CH[0]+8*wt,CH[1]-5)],6,'ece4d4')
+    if outfit=='ds': p.ln([(CH[0]-8*wt,CH[1]-5),(CH[0]+8*wt,CH[1]-5)],7,'d8553c')
     # ---- head ----
     x,y=pr(0,chy-16,chz+math.sin(lean)*8); x+=s*1.5
     p.ln([(CH[0],CH[1]-4),(x,y+6)],7,'c48a60')
@@ -122,9 +123,10 @@ def view_hero(view,legs,arms,hip,lean,outfit='au',blink=False,mouth=0,pack=True,
         ear(x-10.4,y+1.8); ear(x+10.4,y+1.8)
         p.poly([(x-11,y-7),(x-6,y-11),(x+6,y-11),(x+11,y-7),(x+11,y+1),(x+7,y+8),(x+2,y+10),(x-2,y+10),(x-7,y+8),(x-11,y+1)],dk)
         for dx in (-5,0,5): p.ln([(x+dx,y-5),(x+dx*.6,y+6)],.9,hl)
-    if outfit=='wi':
-        p.poly([(x-12,y-7),(x-9,y-17),(x,y-20),(x+9,y-17),(x+12,y-7)],'5a3c2c'); p.ln([(x-11.5,y-7),(x+11.5,y-7)],5,'d8c8b0')
-        for sd in (-1,1): p.ln([(x+sd*10.5,y-4),(x+sd*10.5,y+7)],4,'d8c8b0')
+    if outfit in('wi','ds'):
+        hc,sc=('5a3c2c','d8c8b0') if outfit=='wi' else ('2c4a8c','eadfc4')
+        p.poly([(x-12,y-7),(x-9,y-17),(x,y-20),(x+9,y-17),(x+12,y-7)],hc); p.ln([(x-11.5,y-7),(x+11.5,y-7)],5,sc)
+        for sd in (-1,1): p.ln([(x+sd*10.5,y-4),(x+sd*10.5,y+7)],4,sc)
     else:
         p.poly([(x-10.5,y-9),(x-7.5,y-16),(x,y-18),(x+7.5,y-16),(x+10.5,y-9)],'191720'); p.ln([(x-10.5,y-9.5),(x+10.5,y-9.5)],1.8,'b83640')
         for dx in (-6.5,0,6.5):

@@ -23,13 +23,13 @@ def bobo(pose,t,ph=0.0,talk=False,hand=0.0):
     im=_bobo(pose,q(tq%5.2),q(ph%6.2832),blinkf(t,1.1,3.4),m,hand)
     return breathe(im,(88,72) if pose=='kneel' else (82,62),t,3.1,.4) if pose!='walk' else im
 @lru_cache(maxsize=4000)
-def _h8(d,ph,mode,t,blink,mouth,pack): return rig8.hero8(d,ph=ph,mode=mode,t=t,blink=blink,mouth=mouth,pack=pack)
-def hero(d,mode='idle',t=0.0,ph=0.0,talk=False,pack=True):
+def _h8(d,ph,mode,t,blink,mouth,pack,outfit='au'): return rig8.hero8(d,ph=ph,mode=mode,t=t,blink=blink,mouth=mouth,pack=pack,outfit=outfit)
+def hero(d,mode='idle',t=0.0,ph=0.0,talk=False,pack=True,outfit='au'):
     m=int(talk and (int(t*10)%3>0))
     if mode=='idle':
-        im=_h8(d,0.0,'idle',q(t%4.8,10),blinkf(t),m,pack)
+        im=_h8(d,0.0,'idle',q(t%4.8,10),blinkf(t),m,pack,outfit)
         return breathe(im,(74,52),t,2.4)
-    return _h8(d,q(ph%6.28319,16),mode,q(t%4,12),blinkf(t),m,pack)
+    return _h8(d,q(ph%6.28319,16),mode,q(t%4,12),blinkf(t),m,pack,outfit)
 @lru_cache(maxsize=2000)
 def _pose(legs,arms,lean,hip,blink,mouth,pack,sit): return rig.hero(legs,arms,lean=lean,hip=hip,blink=blink,mouth=mouth,pack=pack,sit=sit)
 def pose(legs,arms,lean=0.0,hip=0.0,t=0.0,talk=False,pack=True,sit=False):
