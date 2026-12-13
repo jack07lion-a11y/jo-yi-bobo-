@@ -72,6 +72,10 @@ function intro(done){state='intro';Snd.quiet();ui.innerHTML='';const v=el('video
   let over=false;const end=()=>{if(over)return;over=true;v.pause();done()};v.onended=end;v.onerror=end;ui.appendChild(v);
   let skip=null;v.onclick=()=>{if(v.paused){v.play();return}if(skip)return;skip=btn('Гузаштан',end,'plain');skip.id='skip';ui.appendChild(skip);setTimeout(()=>{if(skip){skip.remove();skip=null}},3200)};
   const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(end)})}
+/* studio splash: 5 s, once per launch, tap to skip */
+function studio(done){state='intro';ui.innerHTML='';const v=el('video');v.id='vid';v.src='a/studio.mp4';v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.volume=clamp(Save.data.set.fx,0,1);
+  let over=false;const end=()=>{if(over)return;over=true;v.pause();v.remove();done()};v.onended=end;v.onerror=end;v.onclick=end;ui.appendChild(v);
+  const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(end)})}
 G.onEnd=()=>{persist();Snd.quiet();menu()};
 G.onSave=()=>{if(state==='menu')menu();else if(state==='slots')slotScreen()};
 /* ---------- the living picture behind the menu ---------- */
@@ -92,4 +96,4 @@ addEventListener('pagehide',()=>{if(G.slot)persist()});
   Promise.resolve(Save.ready).then(()=>Object.assign(Snd.vol,Save.data.set));
   if(window.claude&&window.claude.use){const t=$('#load');if(t)t.firstChild.textContent='Бозии ту кушода мешавад…';await Promise.race([Save.ready,new Promise(r=>setTimeout(r,7000))]);Object.assign(Snd.vol,Save.data.set)}
   In.init(cv,mapPt);
-  menu();requestAnimationFrame(frame)})();
+  requestAnimationFrame(frame);studio(menu)})();
