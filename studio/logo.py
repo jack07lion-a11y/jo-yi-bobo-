@@ -113,48 +113,68 @@ def frame(n):
     if t>4.55:
         a=min(1,(t-4.55)/0.45);ov=Image.new('RGB',(W,H),(0,0,0));im=Image.blend(im,ov,a)
     return im.resize((W*SC,H*SC),Image.NEAREST)
-# ---------- sound (chiptune) ----------
+# ---------- sound: bouncy 8-bit fanfare (square lead, pulse harmony, triangle bass, noise drums) ----------
 SR=44100;N=int(SR*DUR);aud=np.zeros(N)
-def tone(f,t0,dur,vol,kind='sq',vib=0):
-    i0=int(t0*SR);n=int(dur*SR);tt=np.arange(n)/SR
-    ph=2*np.pi*(f*tt+vib*np.sin(tt*30)*0.002*f)
-    w=np.sign(np.sin(ph)) if kind=='sq' else (2*((f*tt)%1)-1 if kind=='saw' else np.sin(ph))
-    if kind=='pul':w=np.where(np.sin(ph)>0.5,1.0,-1.0)
-    env=np.minimum(1,tt/0.004)*np.exp(-tt*(3.5/dur))
-    e=min(len(aud),i0+n)
-    if e>i0:aud[i0:e]+=vol*(w*env)[:e-i0]
-def noise(t0,dur,vol,lp=0.2):
-    i0=int(t0*SR);n=int(dur*SR);r=np.random.default_rng(3).standard_normal(n)
-    y=np.zeros(n);a=lp
-    for i in range(1,n):y[i]=y[i-1]+a*(r[i]-y[i-1])
-    env=np.exp(-np.arange(n)/SR*(5/dur))
-    e=min(N,i0+n);aud[i0:e]+=vol*(y*env)[:e-i0]
-# rising arpeggio while pixels fall (0.5-1.55)
-notes=[392,494,587,784,988,1175,1568]
-for k in range(21):
-    f=[262,330,392,523,659,784,1047][k%7]*(1+(k//7)*0.0)
-    tone(f*(1+0.0),0.5+k*0.05,0.09,0.11,'pul')
-# impact at 1.6
-for i in range(40):
-    f=140*math.exp(-i/14);pass
-ti=np.arange(int(0.4*SR))/SR;kick=np.sin(2*np.pi*(55*ti+ 90*(1-np.exp(-ti*18))/18*18/18))*np.exp(-ti*9)
-i0=int(1.6*SR);aud[i0:i0+len(kick)]+=0.55*kick
-noise(1.6,0.35,0.35,0.5)
-# chime chord
-for f,dl in ((784,0),(988,.04),(1175,.08),(1568,.12)):
-    tone(f,1.62+dl,1.4,0.12,'sine');tone(f*2,1.62+dl,0.8,0.04,'sine')
-# glint zing
-for k in range(8):tone(1800+k*260,1.65+k*0.05,0.12,0.05,'sq')
-# typing blips
-ti_=2.0
-for k in range(0,int(1.1/0.045)):tone(1500+(k%3)*120,2.0+k*0.045,0.03,0.07,'sq')
-for k in range(0,int(0.9/0.05)):tone(1200+(k%3)*100,3.15+k*0.05,0.03,0.06,'sq')
-# final resolve chord 3.9
-for f in (523,659,784,1047):tone(f,3.95,0.9,0.09,'pul');tone(f/2,3.95,0.9,0.05,'sine')
-tone(1568,4.0,0.8,0.06,'sine')
-# fade out
-fo=np.ones(N);k=int(0.4*SR);fo[-k:]=np.linspace(1,0,k)
-aud=np.tanh(aud*1.2)*0.85*fo
+NOTE={'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}
+def fr(n):  # 'G5' / 'F#4' / 'Bb3'
+    k=NOTE[n[0]];o=int(n[-1]);m=n[1:-1]
+    k+= 1 if m=='#' else (-1 if m=='b' else 0)
+    return 440*2**((12*(o+1)+k-69)/12)
+def osc(kind,f,n,duty=.5):
+    t=np.arange(n)/SR;ph=(f*t)%1
+    if kind=='tri':return 4*np.abs(ph-.5)-1
+    return np.where(ph<duty,1.0,-1.0)
+def note(n,t0,dur,vol,kind='sq',duty=.5,rel=.03,vib=0):
+    f=fr(n) if isinstance(n,str) else n
+    L=int((dur+rel)*SR);i0=int(t0*SR)
+    if i0>=N:return
+    w=osc(kind,f,L,duty)
+    t=np.arange(L)/SR
+    env=np.minimum(1,t/0.003)*np.where(t<dur,np.exp(-t*(2.2 if kind!='tri' else 0.8)),np.exp(-dur*2.2)*np.maximum(0,1-(t-dur)/rel))
+    e=min(N,i0+L);aud[i0:e]+=vol*(w*env)[:e-i0]
+def drum(kind,t0):
+    i0=int(t0*SR)
+    if kind=='k':
+        n=int(.16*SR);t=np.arange(n)/SR;y=np.sin(2*np.pi*(150*t-600*t*t))*np.exp(-t*22)*.9
+    elif kind=='s':
+        n=int(.13*SR);t=np.arange(n)/SR;y=(np.random.default_rng(int(t0*1000)).uniform(-1,1,n))*np.exp(-t*26)*.45
+    else:
+        n=int(.04*SR);t=np.arange(n)/SR;y=(np.random.default_rng(int(t0*1000)+1).uniform(-1,1,n))*np.exp(-t*90)*.2
+    e=min(N,i0+n);aud[i0:e]+=y[:e-i0]*.8
+B=.2   # eighth note
+# 0.5-1.55: rising power-up arpeggios while the pixels fall
+run=[('C4','E4','G4','C5','E5','G5','C6'),('F4','A4','C5','F5','A5','C6'),('G4','B4','D5','G5','B5','D6','G6')]
+t=.5
+for g,grp in enumerate(run):
+    for i,n in enumerate(grp):
+        note(n,t,.07,.16,'sq',.25);t+=1.05/20
+# 1.6: big hit (C major stab + crash + kick)
+for n,v in (('C4',.13),('E4',.13),('G4',.13),('C5',.13),('E5',.13),('G5',.13)):note(n,1.6,.28,v,'sq',.5)
+note('C3',1.6,.4,.3,'tri');drum('k',1.6)
+n_=int(.5*SR);tt=np.arange(n_)/SR;i0=int(1.6*SR);aud[i0:i0+n_]+=np.random.default_rng(9).uniform(-1,1,n_)*np.exp(-tt*7)*.3
+# 1.95 -> 3.95 : the hook (original, in C major), bass and drums
+T0=1.95
+lead=[('G5',1),('E5',1),('G5',1),('C6',2),('A5',1),('F5',1),('A5',1),('D6',2),('G5',1),('E5',1),('D5',1),('E5',1),('G5',1),('A5',1),('B5',1),('D6',1)]
+t=T0
+for n,d in lead:
+    note(n,t,d*B*.85,.15,'sq',.5);t+=d*B
+harm=[('E5',1),('C5',1),('E5',1),('G5',2),('F5',1),('D5',1),('F5',1),('A5',2),('E5',1),('C5',1),('B4',1),('C5',1),('E5',1),('F5',1),('G5',1),('B5',1)]
+t=T0
+for n,d in harm:
+    note(n,t,d*B*.7,.075,'sq',.25);t+=d*B
+bass=['C3','G3','C3','G3','F2','C3','F2','C3','C3','G3','G2','D3','G2','D3','G2','D3']
+for i,n in enumerate(bass):note(n,T0+i*B,B*.9,.3,'tri')
+for i in range(16):
+    tt_=T0+i*B
+    if i%4==0:drum('k',tt_)
+    if i%4==2:drum('s',tt_)
+    drum('h',tt_);drum('h',tt_+B/2)
+# 3.95: resolve with a rising "ta-da" flourish
+for k,n in enumerate(('G5','C6','E6')):note(n,3.95+k*.07,.12,.12,'sq',.25)
+for n,v in (('C5',.12),('E5',.12),('G5',.12),('C6',.1)):note(n,4.15,.55,v,'sq',.5,rel=.2)
+note('C3',4.15,.7,.3,'tri',rel=.2);drum('k',4.15)
+fo=np.ones(N);k=int(.35*SR);fo[-k:]=np.linspace(1,0,k)
+aud=np.clip(aud*.9,-.85,.85)*fo
 ws=os.path.splitext(OUT)[0]+'.wav'
 with wave.open(ws,'wb') as w:
     w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((aud*32767).astype('<i2').tobytes())

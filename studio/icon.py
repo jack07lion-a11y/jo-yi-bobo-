@@ -60,7 +60,7 @@ for y in range(146,NH):
         if 0<=x<N:px[x,y]=c+(255,)
 # ---- foreground ----
 fg=Image.new('RGBA',(N,N),(0,0,0,0))
-hero=Image.open(os.path.join(A,'hero.png')).crop((0,0,130,120));cat=Image.open(os.path.join(A,'cat.png')).crop((0,0,72,58))
+hero=Image.open(os.path.join(A,'hero.png')).crop((390,0,520,120));cat=Image.open(os.path.join(A,'cat.png')).crop((0,0,72,58))
 hero=hero.crop(hero.getbbox());cat=cat.crop(cat.getbbox())
 def shadow(im,cx,y,w):
     dd=ImageDraw.Draw(im)
@@ -76,24 +76,33 @@ for x,y in ((70,140),(116,143),(168,141),(52,145)):
 # bottom band with gold line and J (corner)
 fd.rectangle([0,150,N,N],fill=hx('#1c1238'))
 fd.rectangle([0,150,N,151],fill=hx('#ffc65a'));fd.line([0,152,N,152],fill=hx('#a8642c'))
-JS=3;jx,jy=128,155
-J=G['J']
-S=set()
-for r,row in enumerate(J):
-    for c,v in enumerate(row):
-        if v=='1':
-            for dx in range(JS):
-                for dy in range(JS):S.add((jx+c*JS+dx,jy+r*JS+dy))
+T="ҶӮЙИ БОБО"
+CY9={'Ҷ':["00000","10001","10001","10001","01111","00001","00001","00001","00011"],
+'Ӯ':["01110","10001","10001","10001","01111","00001","10001","01110","00000"],
+'Й':["01010","10001","10011","10011","10101","11001","11001","10001","00000"],
+'И':["00000","10001","10011","10011","10101","11001","11001","10001","00000"],
+'Б':["00000","11111","10000","10000","11110","10001","10001","11110","00000"],
+'О':["00000","01110","10001","10001","10001","10001","10001","01110","00000"],' ':["00000"]*9}
+SCL=2;gap=1
+wtot=(len(T)*(5+gap)-gap)*SCL;x0=(N-wtot)//2;y0=158
+S=set();x=x0
+for ch in T:
+    for r,row in enumerate(CY9[ch]):
+        for c,v in enumerate(row):
+            if v=='1':
+                for dx in range(SCL):
+                    for dy in range(SCL):S.add((x+c*SCL+dx,y0+r*SCL+dy))
+    x+=(5+gap)*SCL
 for (x,y) in S:
-    for ox,oy in ((1,0),(-1,0),(0,1),(0,-1)):
+    for ox,oy in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(0,2)):
         if (x+ox,y+oy) not in S:fd.point((x+ox,y+oy),fill=hx('#5a2a1c'))
 for (x,y) in S:
     c=hx('#ffd06a')
-    if (x,y-1) not in S or (x-1,y) not in S:c=hx('#fff4c0')
-    elif (x,y+1) not in S or (x+1,y) not in S:c=hx('#ffa83c')
+    if (x,y-1) not in S:c=hx('#fff4c0')
+    elif (x,y+1) not in S:c=hx('#ffa83c')
     fd.point((x,y),fill=c)
 # small pixel stars on band
-for x,y in ((24,160),(40,168),(66,158),(90,166),(104,161),(60,172),(18,176)):fd.point((x,y),fill=hx('#ffeec8'))
+for x,y in ():fd.point((x,y),fill=hx('#ffeec8'))
 bg=bg.crop((0,22,N,N+22));flat=Image.alpha_composite(bg,fg)
 os.makedirs(OUT,exist_ok=True)
 bg.save(OUT+'/bg216.png');fg.save(OUT+'/fg216.png');flat.save(OUT+'/flat216.png')
